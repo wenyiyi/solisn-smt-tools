@@ -35,7 +35,7 @@ add_action('rest_api_init',function(){
  $key='solisn_fb_'.substr(hash_hmac('sha256',$_SERVER['REMOTE_ADDR']??'unknown',wp_salt('nonce')),0,32);$count=(int)get_transient($key);if($count>=8)return new WP_Error('limit','Too many submissions. Try again later.',array('status'=>429));set_transient($key,$count+1,HOUR_IN_SECONDS);
  $id=wp_insert_post(array('post_type'=>'solisn_feedback','post_status'=>'private','post_title'=>$tool.' / '.$kind,'post_content'=>$msg),true);if(is_wp_error($id)||!$id)return new WP_Error('save','Unable to save feedback.',array('status'=>500));
  foreach(array('tool'=>$tool,'kind'=>$kind,'email'=>$email,'workflow'=>'New','version'=>'2.2.0') as $k=>$val)update_post_meta($id,'_solisn_'.$k,$val);
- if(!in_array($kind,array('helpful','not_helpful'),true)){$sent=wp_mail('sales@smtmachinepro.com','Solisn SMT Tools feedback: '.$tool.' / '.$kind,$msg."\nEmail: ".$email."\nReview: ".admin_url('post.php?post='.$id.'&action=edit'));update_post_meta($id,'_solisn_mail', $sent?'accepted':'failed');}
+ if(!in_array($kind,array('helpful','not_helpful'),true)){$sent=wp_mail(array('ewen.liu@smtmachinepro.com','sales@smtmachinepro.com'),'Solisn SMT Tools feedback: '.$tool.' / '.$kind,$msg."\nEmail: ".$email."\nReview: ".admin_url('post.php?post='.$id.'&action=edit'));update_post_meta($id,'_solisn_mail', $sent?'accepted':'failed');}
  return new WP_REST_Response(array('saved'=>true),201);
  }));
 });
