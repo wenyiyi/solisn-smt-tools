@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Solisn SMT Tools
  * Description: Free SMT capacity, equipment inspection and line planning tools.
- * Version: 2.3.3
+ * Version: 2.4.0
  * Author: Solisn
  * License: MIT
  */
@@ -11,10 +11,24 @@ add_action('wp_enqueue_scripts', function(){
  if (!is_singular('page')) return;
  $p=get_queried_object();
  if (!$p || (!has_shortcode($p->post_content,'solisn_capacity') && !has_shortcode($p->post_content,'solisn_inspection') && !has_shortcode($p->post_content,'solisn_hub') && !has_shortcode($p->post_content,'solisn_planner'))) return;
- wp_enqueue_style('solisn-smt-tools',plugins_url('tools.css',__FILE__),array(),'2.3.3');
+ wp_enqueue_style('solisn-smt-tools',plugins_url('tools.css',__FILE__),array(),'2.4.0');
  wp_enqueue_script('solisn-placement-models',plugins_url('placement-models.js',__FILE__),array(),'2.3.2',true);
  wp_enqueue_script('solisn-smt-tools',plugins_url('tools.js',__FILE__),array('solisn-placement-models'),'2.3.2',true);
- if (has_shortcode($p->post_content,'solisn_planner')) wp_enqueue_script('solisn-line-planner',plugins_url('planner.js',__FILE__),array('solisn-placement-models'),'2.3.3',true);
+ if (has_shortcode($p->post_content,'solisn_planner')) {
+  $catalog=array();
+  if (function_exists('wc_get_product')) {
+   $specs=require __DIR__.'/line-catalog.php';
+   foreach ($specs as $row) {
+    list($id,$stage,$length,$width,$minL,$minW,$maxL,$maxW,$cph,$note)=$row;
+    $product=wc_get_product($id);
+    if (!$product || $product->get_status()!=='publish') continue;
+    $catalog[]=array('id'=>$id,'stage'=>$stage,'name'=>$product->get_name(),'url'=>$product->get_permalink(),'image'=>wp_get_attachment_image_url($product->get_image_id(),'medium')?:'','length'=>$length,'width'=>$width,'minL'=>$minL,'minW'=>$minW,'maxL'=>$maxL,'maxW'=>$maxW,'cph'=>$cph,'note'=>$note);
+   }
+  }
+  wp_enqueue_script('solisn-line-builder',plugins_url('line-builder.js',__FILE__),array(),'2.4.0',true);
+  wp_localize_script('solisn-line-builder','solisnLineCatalog',$catalog);
+  wp_enqueue_script('solisn-line-planner',plugins_url('planner.js',__FILE__),array('solisn-placement-models','solisn-line-builder'),'2.4.0',true);
+ }
 });
 add_shortcode('solisn_capacity',function(){return '<div class="solisn-tool">'.file_get_contents(__DIR__.'/capacity.html').'</div>';});
 add_shortcode('solisn_inspection',function(){return '<div class="solisn-tool">'.file_get_contents(__DIR__.'/inspection.html').'</div>';});
