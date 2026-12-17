@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Solisn SMT Tools
  * Description: Free SMT capacity and equipment inspection tools.
- * Version: 2.2.2
+ * Version: 2.2.3
  * Author: Solisn
  * License: MIT
  */
@@ -12,7 +12,7 @@ add_action('wp_enqueue_scripts', function(){
  $p=get_queried_object();
  if (!$p || (!has_shortcode($p->post_content,'solisn_capacity') && !has_shortcode($p->post_content,'solisn_inspection') && !has_shortcode($p->post_content,'solisn_hub'))) return;
  wp_enqueue_style('solisn-smt-tools',plugins_url('tools.css',__FILE__),array(),'2.2.1');
- wp_enqueue_script('solisn-smt-tools',plugins_url('tools.js',__FILE__),array(),'2.2.2',true);
+ wp_enqueue_script('solisn-smt-tools',plugins_url('tools.js',__FILE__),array(),'2.2.3',true);
 });
 add_shortcode('solisn_capacity',function(){return '<div class="solisn-tool">'.file_get_contents(__DIR__.'/capacity.html').'</div>';});
 add_shortcode('solisn_inspection',function(){return '<div class="solisn-tool">'.file_get_contents(__DIR__.'/inspection.html').'</div>';});
