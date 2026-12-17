@@ -1,0 +1,12 @@
+(()=>{
+'use strict';
+const paths={"capacity":"/smt-tools/capacity-calculator/","planner":"/smt-tools/smt-line-configuration-planner/","inspection":"/smt-tools/used-smt-inspection-checklist/"},prefix='solisn-tool-handoff-v1-',ttl=2*60*60*1000;
+const int=(n,min,max)=>Number.isSafeInteger(n)&&n>=min&&n<=max,range=(n,min,max)=>Number.isFinite(n)&&n>=min&&n<=max;
+const categories=['Pick & Place','Stencil Printer','Reflow Oven','SPI','AOI','Wave Soldering','PCB Handling'];
+function production(v){if(!v||!int(v.target,1,1e9)||!int(v.parts,1,100000)||!int(v.panel,1,1000)||!int(v.days,1,366)||![1,2].includes(v.sides)||!range(v.hours,.1,24)||!range(v.change,0,1439)||v.change>=v.hours*60||!range(v.eff,1,100)||!range(v.yield,1,100))return null;return Object.fromEntries(['target','parts','panel','days','sides','hours','change','eff','yield'].map(k=>[k,v[k]]))}
+function validate(dest,v){if(dest==='inspection'){if(!v||!categories.includes(v.type)||typeof v.model!=='string'||!v.model.trim()||v.model.length>200)return null;return {type:v.type,model:v.model.trim()};}if(dest!=='capacity'&&dest!=='planner')return null;const p=production(v);if(!p)return null;if(dest==='capacity'&&range(v.selectedCph,0,1e8))p.selectedCph=v.selectedCph;return p;}
+function send(dest,v){const data=validate(dest,v);if(!data)return false;try{sessionStorage.setItem(prefix+dest,JSON.stringify({data,time:Date.now()}));}catch{return false;}window.location.assign(paths[dest]);return true;}
+function receive(dest){try{const saved=JSON.parse(sessionStorage.getItem(prefix+dest)||'null');if(!saved||!Number.isFinite(saved.time)||Date.now()-saved.time>ttl||saved.time>Date.now()+60000){sessionStorage.removeItem(prefix+dest);return null;}const d=validate(dest,saved.data);if(!d)sessionStorage.removeItem(prefix+dest);return d;}catch{return null;}}
+function offer(root,dest,description,apply){const data=receive(dest),box=root.querySelector('[data-smt-handoff-offer]');if(!data||!box)return;const el=(tag,t)=>{const x=document.createElement(tag);x.textContent=t;return x;},clear=()=>{try{sessionStorage.removeItem(prefix+dest);}catch{}box.hidden=true;};box.replaceChildren(el('strong','Continue your project'));const text=el('p',description(data));const yes=el('button','Import requirements'),no=el('button','Keep current values');yes.type=no.type='button';if(dest==='inspection')yes.textContent='Start checklist for this model';yes.onclick=()=>{if(apply(data)!==false)clear();};no.onclick=clear;box.append(text,yes,no);box.hidden=false;}
+window.solisnToolHandoff={paths,send,offer};
+})();
