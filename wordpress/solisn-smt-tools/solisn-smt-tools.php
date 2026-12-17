@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Solisn SMT Tools
  * Description: Free SMT capacity and equipment inspection tools.
- * Version: 2.2.3
+ * Version: 2.2.4
  * Author: Solisn
  * License: MIT
  */
@@ -12,7 +12,7 @@ add_action('wp_enqueue_scripts', function(){
  $p=get_queried_object();
  if (!$p || (!has_shortcode($p->post_content,'solisn_capacity') && !has_shortcode($p->post_content,'solisn_inspection') && !has_shortcode($p->post_content,'solisn_hub'))) return;
  wp_enqueue_style('solisn-smt-tools',plugins_url('tools.css',__FILE__),array(),'2.2.1');
- wp_enqueue_script('solisn-smt-tools',plugins_url('tools.js',__FILE__),array(),'2.2.3',true);
+ wp_enqueue_script('solisn-smt-tools',plugins_url('tools.js',__FILE__),array(),'2.2.4',true);
 });
 add_shortcode('solisn_capacity',function(){return '<div class="solisn-tool">'.file_get_contents(__DIR__.'/capacity.html').'</div>';});
 add_shortcode('solisn_inspection',function(){return '<div class="solisn-tool">'.file_get_contents(__DIR__.'/inspection.html').'</div>';});
@@ -41,4 +41,15 @@ add_action('rest_api_init',function(){
 });
 add_action('add_meta_boxes_solisn_feedback',function(){add_meta_box('solisn_feedback_details','Feedback details',function($post){wp_nonce_field('solisn_feedback_status','solisn_feedback_nonce');foreach(array('tool','kind','email','version','mail') as $k)echo '<p>'.esc_html(ucfirst($k)).': '.esc_html(get_post_meta($post->ID,'_solisn_'.$k,true)).'</p>';echo '<label>Status <select name="solisn_workflow">';foreach(array('New','In Progress','Resolved') as $s)echo '<option '.selected(get_post_meta($post->ID,'_solisn_workflow',true),$s,false).'>'.esc_html($s).'</option>';echo '</select></label>';},'solisn_feedback','side');});
 add_action('save_post_solisn_feedback',function($id){if(!current_user_can('manage_options')||!isset($_POST['solisn_feedback_nonce'])||!wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['solisn_feedback_nonce'])),'solisn_feedback_status'))return;$s=sanitize_text_field(wp_unslash($_POST['solisn_workflow']??''));if(in_array($s,array('New','In Progress','Resolved'),true))update_post_meta($id,'_solisn_workflow',$s);});
-add_action('wp_enqueue_scripts',function(){if(!wp_script_is('solisn-smt-tools','enqueued'))return;wp_enqueue_script('solisn-feedback',plugins_url('feedback.js',__FILE__),array(),'2.2.1',true);wp_localize_script('solisn-feedback','solisnFeedback',array('endpoint'=>rest_url('solisn/v1/feedback')));},20);
+add_action('wp_enqueue_scripts',function(){if(!wp_script_is('solisn-smt-tools','enqueued'))return;wp_enqueue_script('solisn-feedback',plugins_url('feedback.js',__FILE__),array(),'2.2.4',true);wp_localize_script('solisn-feedback','solisnFeedback',array('endpoint'=>rest_url('solisn/v1/feedback')));},20);
+
+// Load the shared analytics helper first when enabled; tools remain independent for excluded users.
+add_action('wp_enqueue_scripts', function () {
+    if (!wp_script_is('solisn-analytics','enqueued')) return;
+    $scripts = wp_scripts();
+    foreach (array('solisn-smt-tools','solisn-feedback') as $handle) {
+        if (isset($scripts->registered[$handle]) && !in_array('solisn-analytics', $scripts->registered[$handle]->deps, true)) {
+            $scripts->registered[$handle]->deps[] = 'solisn-analytics';
+        }
+    }
+}, 30);
