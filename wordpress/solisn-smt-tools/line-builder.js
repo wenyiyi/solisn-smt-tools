@@ -54,13 +54,13 @@ function mount(root,v,r,onChange,track){
    const card=el('article');card.className='smt-builder-selected';
    if(s.model?.image){const img=el('img');img.src=s.model.image;img.alt=s.model.name;img.loading='lazy';card.append(img);}
    const details=el('div');details.append(el('strong',(i+1)+'. '+s.stage+' × '+s.qty));
-   if(s.model){const a=el('a',s.model.name);a.href=s.model.url;a.onclick=()=>track('smt_equipment_click');details.append(a,el('small',fitLabel(s.model)),el('small',s.model.note));}else details.append(el('span','Model not selected'));
+   if(s.model){const a=el('a',s.model.name);a.href=s.model.url;a.onclick=()=>track('smt_equipment_click');details.append(a,el('small',fitLabel(s.model)),el('small',s.model.note));const inspect=el('button','Inspect this model →');inspect.type='button';inspect.className='smt-plan-secondary smt-inspect-model';inspect.dataset.inspectModel=String(s.model.id);details.append(inspect);}else details.append(el('span','Model not selected'));
    details.append(el('small',s.length&&s.width?fmt(s.length)+' × '+fmt(s.width)+' mm per unit'+(s.manual?' (user-entered)':' (published product page)'):'Dimensions pending'));card.append(details);list.append(card);
   });
   if(active.length)layout.append(svg);
   const report=[['Selected line equipment','Quantity','Length mm/unit','Width mm/unit','Dimension source','PCB range check','Nominal CPH/unit'],...active.map(s=>[s.model?.name||s.stage+' (unselected)',s.qty,s.length||'Unknown',s.width||'Unknown',s.manual?'User-entered':s.length&&s.width?'Published product page':'Unknown',s.model?boardFit(s.model,v.length,v.width):'Unselected',s.model?.cph||'Unknown']),['Layout assessment',summary.textContent]];
   const brief='\nSelected equipment:\n'+active.map(s=>s.stage+': '+(s.model?.name||'to be selected')+' × '+s.qty+(s.length&&s.width?' ('+s.length+' × '+s.width+' mm'+(s.manual?', user-entered':'')+')':' (dimensions pending)')).join('\n')+'\n'+summary.textContent;
-  onChange(report,brief);
+  onChange(report,brief,res);
  }
  function activate(i,focus=false){rows.forEach((s,index)=>{s.row.hidden=index!==i;s.tab.setAttribute('aria-pressed',String(index===i));});if(focus)rows[i].tab.focus();}for(const stage of stages){
   const row=el('div');row.className='smt-builder-selector';const index=rows.length,tab=el('button',(stage.label||stage.stage));tab.type='button';tab.className='smt-station-tab';tab.onclick=()=>activate(index);nav.append(tab);const heading=el('h3',stage.label||stage.stage);heading.className='smt-station-heading';const label=el('label','Selected model'),select=el('select');select.append(new Option('Select a model',''));label.hidden=true;
