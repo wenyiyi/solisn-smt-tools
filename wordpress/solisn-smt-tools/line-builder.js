@@ -19,7 +19,7 @@ function evaluate(items,v,r){
 }
 function mount(root,v,r,onChange,track){
  const host=root.querySelector('[data-line-builder]'),controls=host.querySelector('[data-line-selectors]'),layout=host.querySelector('[data-line-layout]'),summary=host.querySelector('[data-line-summary]'),list=host.querySelector('[data-line-list]');
- controls.replaceChildren();const rows=[];
+ controls.replaceChildren();const rows=[];const nav=document.createElement('div');nav.className='smt-station-nav';nav.setAttribute('role','group');nav.setAttribute('aria-label','Choose a process station');controls.append(nav);const panels=document.createElement('div');controls.append(panels);
  const el=(tag,text)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;return e};
  const fmt=n=>n.toLocaleString('en-US',{maximumFractionDigits:2});
  const stages=r.stations.map(s=>({stage:s[0],qty:s[0]==='Pick & place'?Math.min(50,s[1]):1}));
@@ -34,8 +34,8 @@ function mount(root,v,r,onChange,track){
   });
  }
  function update(){
-  let items,res;try{items=read();res=evaluate(items,v,r);}catch(e){summary.textContent=e.message;layout.replaceChildren();list.replaceChildren();onChange([['Equipment layout','Invalid selection; correct fields']], '\nEquipment layout: invalid selection; correct fields before quote.');return;}
-  layout.replaceChildren();list.replaceChildren();const active=items.filter(s=>s.qty>0);
+  let items,res;try{items=read();res=evaluate(items,v,r);}catch(e){summary.textContent=e.message;layout.replaceChildren();list.replaceChildren();host.querySelector('[data-line-metrics]').replaceChildren();host.querySelector('[data-line-progress]').textContent='Check quantity or dimensions';onChange([['Equipment layout','Invalid selection; correct fields']], '\nEquipment layout: invalid selection; correct fields before quote.');return;}
+  layout.replaceChildren();list.replaceChildren();const active=items.filter(s=>s.qty>0);const required=rows.filter(s=>!s.optional).length;const selectedRequired=items.filter((s,i)=>!rows[i].optional&&s.model).length;host.querySelector('[data-line-progress]').textContent=selectedRequired+' / '+required+' core stations selected';const metrics=host.querySelector('[data-line-metrics]');metrics.replaceChildren();for(const [label,val] of [['Selected units',fmt(active.filter(s=>s.model).reduce((sum,s)=>sum+s.qty,0))],['Nominal placement',res.coverage===null?'Pending':fmt(res.cph)+' CPH'],['Known body length',res.knownUnits?fmt(res.length/1000)+' m':'Pending']]){const m=el('div');m.append(el('small',label),el('strong',val));metrics.append(m);}for(let i=0;i<rows.length;i++){const row=rows[i],item=items[i];row.tab.dataset.selected=item.qty>0&&item.model?'yes':'no';row.tab.setAttribute('aria-label',(row.label||row.stage)+(item.qty&&item.model?', selected':', not selected'));}
   const lineText=res.knownUnits?(res.complete?'Known inline machine-body span':'Partial known machine-body length')+': '+fmt(res.length/1000)+' m; maximum known depth '+fmt(res.width/1000)+' m ('+res.knownUnits+'/'+res.units+' units dimensioned).':'Machine dimensions not yet available.';
   const placement=res.coverage===null?'Selected placement CPH incomplete.':'Selected placement: '+fmt(res.cph)+' nominal CPH ('+fmt(res.coverage*100)+'% of base requirement). '+(res.coverage<1?'Below nominal target.':'Nominal target met; verify component allocation and actual cycle times.');
   const statusText=res.outside?'WARNING: '+res.outside+' selected unit(s) outside listed PCB dimensions. ':'';const fitText=res.unknownFit||res.missing?' Unselected or board range unconfirmed: '+(res.unknownFit+res.missing)+' unit(s).':'';
@@ -62,8 +62,8 @@ function mount(root,v,r,onChange,track){
   const brief='\nSelected equipment:\n'+active.map(s=>s.stage+': '+(s.model?.name||'to be selected')+' × '+s.qty+(s.length&&s.width?' ('+s.length+' × '+s.width+' mm'+(s.manual?', user-entered':'')+')':' (dimensions pending)')).join('\n')+'\n'+summary.textContent;
   onChange(report,brief);
  }
- for(const stage of stages){
-  const row=el('div');row.className='smt-builder-selector';const label=el('label',stage.label||stage.stage),select=el('select');select.append(new Option('Select a model',''));
+ function activate(i,focus=false){rows.forEach((s,index)=>{s.row.hidden=index!==i;s.tab.setAttribute('aria-pressed',String(index===i));});if(focus)rows[i].tab.focus();}for(const stage of stages){
+  const row=el('div');row.className='smt-builder-selector';const index=rows.length,tab=el('button',(stage.label||stage.stage));tab.type='button';tab.className='smt-station-tab';tab.onclick=()=>activate(index);nav.append(tab);const heading=el('h3',stage.label||stage.stage);heading.className='smt-station-heading';const label=el('label','Selected model'),select=el('select');select.append(new Option('Select a model',''));label.hidden=true;
   const options=catalog.filter(m=>m.stage===stage.stage).sort((a,b)=>Number(boardFit(a,v.length,v.width)==='outside')-Number(boardFit(b,v.length,v.width)==='outside'));
   for(const m of options)select.append(new Option(m.name+(boardFit(m,v.length,v.width)==='outside'?' — outside PCB range':''),String(m.id)));
   label.append(select);const qtyLabel=el('label','Quantity'),qty=el('input');qty.type='number';qty.min=stage.optional?'0':'1';qty.max='50';qty.step='1';qty.value=stage.qty;qtyLabel.append(qty);
@@ -71,13 +71,18 @@ function mount(root,v,r,onChange,track){
   const dimField=name=>{const l=el('label',name),input=el('input');input.type='number';input.min='0';input.max='30000';input.step='any';input.value='0';l.append(input);dims.append(l);return input};
   const len=dimField('Confirmed length (mm)'),wid=dimField('Confirmed width (mm)');dims.append(el('small','Enter only confirmed dimensions for the selected machine; leave 0 if unknown.'));
   const note=el('small','Select a model to view its published details.');note.className='smt-builder-note';
-  row.append(label,qtyLabel,note,dims);controls.append(row);
-  function refresh(){const m=catalog.find(x=>String(x.id)===select.value);dims.hidden=!(m&&!(m.length&&m.width));note.textContent=m?fitLabel(m)+' · '+(m.length&&m.width?m.length+' × '+m.width+' mm':'Dimensions not published')+(m.cph?' · '+fmt(m.cph)+' nominal CPH':''):'Select a model to view its published details.'}
-  select.onchange=()=>{len.value=wid.value='0';if(stage.optional&&select.value&&Number(qty.value)===0)qty.value='1';refresh();update();track('smt_equipment_select')};
+  const cards=el('div');cards.className='smt-equipment-gallery';const choices=[];const defer=el('button',stage.optional?'Skip this station':'Decide later');defer.type='button';defer.className='smt-plan-secondary';defer.onclick=()=>{select.value='';if(stage.optional)qty.value='0';select.onchange();};
+  for(const m of options){const card=el('button');card.type='button';card.className='smt-equipment-card';card.setAttribute('aria-pressed','false');const fit=boardFit(m,v.length,v.width);card.dataset.fit=fit;if(m.image){const img=el('img');img.src=m.image;img.alt='';img.loading='lazy';card.append(img);}else{const ph=el('span','Image unavailable');ph.className='smt-card-placeholder';card.append(ph);}const body=el('span');body.className='smt-equipment-card-body';const flag=el('small',fit==='within'?'PCB size match':fit==='outside'?'Outside PCB range':'PCB range to confirm');flag.className='smt-equipment-fit';body.append(el('strong',m.name),flag,el('small',m.cph?fmt(m.cph)+' nominal CPH':m.length&&m.width?fmt(m.length)+' × '+fmt(m.width)+' mm':'Specifications pending'));card.append(body);card.onclick=()=>{if(select.value!==String(m.id)){select.value=String(m.id);select.onchange();}};choices.push({card,m});cards.append(card);}
+  if(!options.length)cards.append(el('p','No catalog model is currently available for this station. Leave it open for an engineering review.'));
+  const navActions=el('div');navActions.className='smt-station-actions';const prev=el('button','← Previous station');prev.type='button';prev.className='smt-plan-secondary';prev.disabled=index===0;prev.onclick=()=>activate(Math.max(0,index-1),true);const next=el('button','Next station →');next.type='button';next.disabled=index===stages.length-1;next.onclick=()=>activate(Math.min(rows.length-1,index+1),true);navActions.append(prev,next);
+  const quantity=el('div');quantity.className='smt-station-quantity';const minus=el('button','−');minus.type='button';minus.setAttribute('aria-label','Decrease quantity');const plus=el('button','+');plus.type='button';plus.setAttribute('aria-label','Increase quantity');minus.onclick=()=>{qty.value=String(Math.max(Number(qty.min),Number(qty.value||0)-1));update()};plus.onclick=()=>{qty.value=String(Math.min(50,Number(qty.value||0)+1));update()};quantity.append(minus,qtyLabel,plus,defer);
+  row.append(heading,label,cards,quantity,note,dims,navActions);panels.append(row);
+  function refresh(){const m=catalog.find(x=>String(x.id)===select.value);dims.hidden=!(m&&!(m.length&&m.width));note.textContent=m?fitLabel(m)+' · '+(m.length&&m.width?m.length+' × '+m.width+' mm':'Dimensions not published')+(m.cph?' · '+fmt(m.cph)+' nominal CPH':''):'Select a model to view its published details.';for(const {card,m} of choices)card.setAttribute('aria-pressed',String(String(m.id)===select.value));}
+  select.onchange=()=>{len.value=wid.value='0';if(stage.optional&&select.value&&Number(qty.value)===0)qty.value='1';if(stage.optional&&!select.value)qty.value='0';refresh();update();track('smt_equipment_select')};
   qty.oninput=len.oninput=wid.oninput=update;
-  rows.push({...stage,select,qty,len,wid,options,refresh});
+  rows.push({...stage,select,qty,len,wid,options,refresh,row,tab});
  }
- host.querySelector('[data-line-example]').onclick=()=>{
+ function suggest(trackEvent){
   for(const s of rows){
    if(s.optional){s.qty.value='0';s.select.value=''}else{
     const options=s.options.filter(m=>boardFit(m,v.length,v.width)!=='outside'),preferred=s.stage==='Pick & place'&&v.brand!=='all'?options.filter(m=>m.name.startsWith(v.brand)):options;
@@ -86,9 +91,9 @@ function mount(root,v,r,onChange,track){
    }
    s.len.value=s.wid.value='0';s.refresh();
   }
-  update();track('smt_line_layout_example');
- };
- update();
+  update();if(trackEvent)track('smt_line_layout_example');
+ }
+ host.querySelector('[data-line-example]').onclick=()=>{suggest(true);activate(0);};suggest(false);activate(0);
 }
 window.solisnLineBuilder={mount};
 })();
