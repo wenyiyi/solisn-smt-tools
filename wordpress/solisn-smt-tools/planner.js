@@ -69,6 +69,8 @@ function init(){
   q('[data-plan-brief]').value=brief;
   q('[data-plan-email]').href='mailto:sales@smtmachinepro.com?subject='+encodeURIComponent('SMT line configuration request')+'&body='+encodeURIComponent(brief);
   rows=[['SMT line configuration','Preliminary engineering estimate'],...Object.entries(v).filter(([k])=>k!=='back'||v.sides===2),['Good boards/day',r.daily],['Minimum nominal CPH',r.cph],['Panel passes/hour',r.panels],['Equipment','Initial quantity','Verification'],...r.stations,['Placement examples','Nominal CPH','Theoretical units'],...options.map(m=>[m.name,m.speed,m.qty]),['Planning reserve','Placement units','Nominal CPH','Target panel passes/hour'],...scenarios.map(s=>[s.reserve+'%',s.units,s.nominal,s.panels]),['Station','Entered or theoretical nominal panel passes/hour','Requirement coverage'],...balance.rows.map(s=>[s.name,s.rate||'Not provided',s.ratio===null?'Unknown':fmt(s.ratio*100)+'%']),['Entered floor area (m²)',space.area||'Not provided'],['Notes',notes]];
+  const baseRows=rows.slice();
+  if(window.solisnLineBuilder)window.solisnLineBuilder.mount(root,v,r,(selected,extra)=>{rows=[...baseRows,...selected];q('[data-plan-brief]').value=brief+extra;q('[data-plan-email]').href='mailto:sales@smtmachinepro.com?subject='+encodeURIComponent('SMT line configuration request')+'&body='+encodeURIComponent(brief+extra);},track);
   result.hidden=false;download.disabled=print.disabled=false;status.textContent='Configuration generated. Confirm equipment specifications before purchase.';return true;
   }catch(e){status.textContent=e.message;return false;}
  }
