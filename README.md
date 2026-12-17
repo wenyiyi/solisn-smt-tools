@@ -1,72 +1,63 @@
 # Solisn SMT Tools
 
-**Free, open-source SMT engineering and procurement tools by [Solisn](https://smtmachinepro.com/).**
+Free, open-source SMT engineering and equipment procurement tools by [Solisn](https://smtmachinepro.com/), a supplier of new and used SMT equipment and turnkey SMT & DIP production lines.
 
-Solisn (Shenzhen Solisn technology) was founded in 2003 and supplies new and used SMT equipment, spare parts, and turnkey SMT/DIP line solutions.
+**[Open the live SMT tools](https://smtmachinepro.com/smt-tools/)** — no registration or email required.
 
-## Included tools
+## Connected engineering workflow
 
-### SMT Capacity Calculator
+| Step | Tool | What it does |
+| --- | --- | --- |
+| 01 | [SMT Capacity Calculator](https://smtmachinepro.com/smt-tools/capacity-calculator/) | Quick, advanced and target capacity calculations, bottlenecks and A/B placement capacity comparison |
+| 02 | [SMT Line Configuration Planner](https://smtmachinepro.com/smt-tools/smt-line-configuration-planner/) | Production requirements, catalog equipment selection, panel-size checks, nominal placement capacity, machine-body layout |
+| 03 | [Used SMT Equipment Inspection Checklist](https://smtmachinepro.com/smt-tools/used-smt-inspection-checklist/) | Equipment-specific checks, critical risks, evidence notes and inspection status |
 
-Estimate nominal and effective board throughput, identify bottlenecks, and export a plain-text report.
+Each tool can be used independently. Optional same-tab handoffs transfer only relevant requirements or model names after user confirmation. Existing inspection drafts are protected.
 
-Inputs: components per PCB, boards per panel, machine placement CPH, printer cycle time, reflow capacity, optional SPI/AOI capacity, operating efficiency, first-pass yield, scheduled hours, and planned changeover time.
+Export CSV or open a branded A4 report and use your browser's Print / Save as PDF option. Line reports include the current selected equipment and layout where available. No account is required.
 
-Method: convert each active station to boards/hour; the lowest throughput is the nominal line bottleneck. Effective hourly output = nominal throughput × operating efficiency × first-pass yield. Daily output = effective hourly output × (scheduled hours − planned changeover hours).
+## Engineering methodology
 
-**Important limitation:** Sequential placement machines may split the component workload. The current version assumes each placement station must place all components and can underestimate capacity when tasks are distributed. Do not use this estimate as a production guarantee; validate actual workloads and equipment configurations.
+- **Capacity:** parallel placement machines share an assigned workload; sequential stages can have different workloads. The lowest nominal station rate limits modeled throughput. Advanced and target modes account for operating efficiency, planned changeover and per-pass yield. Two identical passes assume a shared line.
+- **Line configuration:** the daily good-board target is rounded up. Nominal placement demand accounts for the front and back component counts; station throughput includes panel passes. Published machine-body dimensions and listed PCB limits are preliminary checks, not installation or compatibility certification. Unknown dimensions remain unknown.
+- **Inspection:** critical checks must pass and failed or unresolved checks must be addressed. Record evidence for the exact physical unit; qualified technicians must conduct powered and safety tests under OEM procedures.
 
-### Used SMT Equipment Inspection Checklist
+Estimates are not guarantees of output, availability, machine condition or acceptance. Product-specific details are linked to the public catalog. See each live tool's assumptions and limitations.
 
-15 inspection questions grouped by machine identification, safety, condition, operation, equipment-specific checks, and commercial terms. Record Pass / Fail / Pending, plus N/A for noncritical questions, with free-text evidence and a TXT export.
+## Source and deployment
 
-The tool blocks a ready state when any critical item is unresolved or any checked item fails. It is a buying aid, **not** a safety certification, equipment acceptance certificate, or replacement for trained technicians and OEM testing.
-
-## Run locally
-
-No framework or build step required. Use a static web server so browser ES modules work:
-
-```bash
-python3 -m http.server 8000
-# Open http://localhost:8000/
-```
-
-## Tests
-
-Requires Node.js 18 or newer:
-
-```bash
-node --check core.mjs
-node --check app.mjs
-node --check test.mjs
-node test.mjs
-```
-
-The repository includes GitHub Actions for syntax checks and nine core assertions.
-
-## Project structure
+The deployed WordPress plugin is in [wordpress/solisn-smt-tools/](wordpress/solisn-smt-tools/). Current version: **2.5.6**.
 
 ```text
-index.html                  Single-page English UI and crawlable methodology
-app.mjs                     Browser interactions and TXT downloads
-core.mjs                    Capacity engine and inspection rules
-test.mjs                    Core assertions
-.github/workflows/ci.yml    Automated checks
-LICENSE                     MIT License
+wordpress/solisn-smt-tools/
+  solisn-smt-tools.php    WordPress shortcodes and assets
+  capacity.html          Capacity calculator
+  planner.html           Line configuration interface
+  inspection.html        Used equipment inspection
+  hub.html               Tool library
+  tools.js               Capacity and inspection logic
+  planner.js             Line planning logic
+  line-builder.js        Catalog selection and layout
+  line-catalog.php       Curated public product specifications
+  placement-models.js    Reference placement speeds
+  tool-handoff.js        Session-scoped parameter handoff
+  professional-report.js Branded browser-print A4 reports
+  feedback.js            Optional feedback
+  tools.css              Shared styling
 ```
 
-## Deployment / SEO
+The root static demo (`index.html`, `app.mjs`, `core.mjs`) is an earlier implementation, not the complete current WordPress plugin.
 
-Deploy the static files together over HTTPS. WordPress integration should load the JS module through an approved theme/plugin asset enqueue; do not paste raw scripts into a page editor that sanitizes HTML.
+Install the plugin directory under `wp-content/plugins/` and activate it. The catalog-backed planner uses published WooCommerce product IDs from the Solisn site; adapt the catalog deliberately for another site. The shortcodes are `[solisn_hub]`, `[solisn_capacity]`, `[solisn_planner]` and `[solisn_inspection]`.
 
-For search engines, provide a crawlable methodology, original calculation examples, relevant internal links, accurate meta description, and a valid canonical URL. Add SoftwareApplication schema only when the corresponding public tool page is deployed and its visible functionality can be verified. Do not invent ratings, prices, machine test results, or certifications.
+## Development checks
 
-The tools do not collect or transmit input data to Solisn. Reports are generated locally in the browser.
+Run JavaScript syntax checks and PHP lint against changed plugin files. The root demo's existing `node test.mjs` tests do not cover the current WordPress UI. Test the live plugin separately, including cross-tool imports, CSV/print output, mobile layouts and consent-controlled analytics.
 
-## License
+## Privacy
 
-[MIT](LICENSE). Copyright © 2026 Shenzhen Solisn technology.
+Calculation and report generation run in the browser. Drafts and temporary handoffs use browser storage. Optional feedback and inquiries are shared only when submitted or sent; consent-controlled analytics records tool interactions, not report contents. Review the [privacy policy](https://smtmachinepro.com/privacy-policy/) for the live website.
 
-## Contact
+## License and contact
 
-Website: https://smtmachinepro.com/ · Email: sales@smtmachinepro.com
+[MIT](LICENSE). Website: https://smtmachinepro.com/ · Email: sales@smtmachinepro.com
