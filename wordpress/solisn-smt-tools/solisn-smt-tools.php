@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Solisn SMT Tools
  * Description: Free SMT capacity, equipment inspection and line planning tools.
- * Version: 2.5.4
+ * Version: 2.5.5
  * Author: Solisn
  * License: MIT
  */
@@ -14,7 +14,7 @@ add_action('wp_enqueue_scripts', function(){
  wp_enqueue_style('solisn-smt-tools',plugins_url('tools.css',__FILE__),array(),'2.5.4');
  wp_enqueue_script('solisn-placement-models',plugins_url('placement-models.js',__FILE__),array(),'2.3.2',true);
  wp_enqueue_script('solisn-tool-handoff',plugins_url('tool-handoff.js',__FILE__),array(),'2.5.4',true);
- wp_enqueue_script('solisn-smt-tools',plugins_url('tools.js',__FILE__),array('solisn-placement-models','solisn-tool-handoff'),'2.5.4',true);
+ wp_enqueue_script('solisn-smt-tools',plugins_url('tools.js',__FILE__),array('solisn-placement-models','solisn-tool-handoff'),'2.5.5',true);
  if (has_shortcode($p->post_content,'solisn_planner')) {
   $catalog=array();
   if (function_exists('wc_get_product')) {
