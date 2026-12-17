@@ -14,7 +14,7 @@ Free, open-source SMT engineering and equipment procurement tools by [Solisn](ht
 
 Each tool can be used independently. Optional same-tab handoffs transfer only relevant requirements or model names after user confirmation. Existing inspection drafts are protected.
 
-Export CSV or open a branded A4 report and use your browser's Print / Save as PDF option. Line reports include the current selected equipment and layout where available. No account is required.
+Export CSV or open a branded A4 report (with a fixed SOLISN wordmark) and use your browser's Print / Save as PDF option. Line reports include the current selected equipment and layout where available. No account is required.
 
 ## Engineering methodology
 
@@ -26,7 +26,7 @@ Estimates are not guarantees of output, availability, machine condition or accep
 
 ## Source and deployment
 
-The deployed WordPress plugin is in [wordpress/solisn-smt-tools/](wordpress/solisn-smt-tools/). Current version: **2.5.6**.
+The deployed WordPress plugin is in [wordpress/solisn-smt-tools/](wordpress/solisn-smt-tools/). Current version: **2.5.7**.
 
 ```text
 wordpress/solisn-smt-tools/
