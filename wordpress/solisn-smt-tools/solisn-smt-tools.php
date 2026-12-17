@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Solisn SMT Tools
  * Description: Free SMT capacity, equipment inspection and line planning tools.
- * Version: 2.5.3
+ * Version: 2.5.4
  * Author: Solisn
  * License: MIT
  */
@@ -11,9 +11,10 @@ add_action('wp_enqueue_scripts', function(){
  if (!is_singular('page')) return;
  $p=get_queried_object();
  if (!$p || (!has_shortcode($p->post_content,'solisn_capacity') && !has_shortcode($p->post_content,'solisn_inspection') && !has_shortcode($p->post_content,'solisn_hub') && !has_shortcode($p->post_content,'solisn_planner'))) return;
- wp_enqueue_style('solisn-smt-tools',plugins_url('tools.css',__FILE__),array(),'2.5.3');
+ wp_enqueue_style('solisn-smt-tools',plugins_url('tools.css',__FILE__),array(),'2.5.4');
  wp_enqueue_script('solisn-placement-models',plugins_url('placement-models.js',__FILE__),array(),'2.3.2',true);
- wp_enqueue_script('solisn-smt-tools',plugins_url('tools.js',__FILE__),array('solisn-placement-models'),'2.5.3',true);
+ wp_enqueue_script('solisn-tool-handoff',plugins_url('tool-handoff.js',__FILE__),array(),'2.5.4',true);
+ wp_enqueue_script('solisn-smt-tools',plugins_url('tools.js',__FILE__),array('solisn-placement-models','solisn-tool-handoff'),'2.5.4',true);
  if (has_shortcode($p->post_content,'solisn_planner')) {
   $catalog=array();
   if (function_exists('wc_get_product')) {
@@ -25,9 +26,9 @@ add_action('wp_enqueue_scripts', function(){
     $catalog[]=array('id'=>$id,'stage'=>$stage,'name'=>$product->get_name(),'url'=>$product->get_permalink(),'image'=>wp_get_attachment_image_url($product->get_image_id(),'medium')?:'','length'=>$length,'width'=>$width,'minL'=>$minL,'minW'=>$minW,'maxL'=>$maxL,'maxW'=>$maxW,'cph'=>$cph,'note'=>$note);
    }
   }
-  wp_enqueue_script('solisn-line-builder',plugins_url('line-builder.js',__FILE__),array(),'2.5.2',true);
+  wp_enqueue_script('solisn-line-builder',plugins_url('line-builder.js',__FILE__),array(),'2.5.4',true);
   wp_localize_script('solisn-line-builder','solisnLineCatalog',$catalog);
-  wp_enqueue_script('solisn-line-planner',plugins_url('planner.js',__FILE__),array('solisn-placement-models','solisn-line-builder'),'2.5.2',true);
+  wp_enqueue_script('solisn-line-planner',plugins_url('planner.js',__FILE__),array('solisn-placement-models','solisn-line-builder','solisn-tool-handoff'),'2.5.4',true);
  }
 });
 add_shortcode('solisn_capacity',function(){return '<div class="solisn-tool">'.file_get_contents(__DIR__.'/capacity.html').'</div>';});
@@ -70,3 +71,16 @@ add_action('wp_enqueue_scripts', function () {
 }, 30);
 
 add_shortcode('solisn_planner',function(){return '<div class="solisn-tool solisn-line-planner">'.file_get_contents(__DIR__.'/planner.html').'</div>';});
+
+
+// Preserve links to the original planner URL.
+add_action('template_redirect', function () {
+    if (!in_array($_SERVER['REQUEST_METHOD'] ?? '', array('GET', 'HEAD'), true)) return;
+    $path = wp_parse_url($_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH);
+    if (rtrim((string)$path, '/') !== '/smt-tools/line-configuration-planner') return;
+    $target = home_url('/smt-tools/smt-line-configuration-planner/');
+    $query = wp_parse_url($_SERVER['REQUEST_URI'] ?? '', PHP_URL_QUERY);
+    if (is_string($query) && $query !== '') $target .= '?' . $query;
+    wp_safe_redirect($target, 301);
+    exit;
+}, 1);
