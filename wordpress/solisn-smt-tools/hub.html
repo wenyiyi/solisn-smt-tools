@@ -1,1 +1,100 @@
-<div class="smt-hero"><span class="smt-kicker">SOLISN / ENGINEERING RESOURCES</span><h2>Make smarter SMT decisions.</h2><p>Practical engineering and procurement tools for electronics manufacturers.</p><div class="smt-tags"><span>Free to use</span><span>No registration</span><span>Open source</span></div></div><div class="smt-cards"><article><div class="smt-preview"><span>ESTIMATED DAILY OUTPUT</span><strong>1,002 <small>boards</small></strong><div class="smt-mini"><i style="height:75%"></i><i style="height:56%"></i><i style="height:90%"></i><i style="height:68%"></i></div><small>Illustrative capacity estimate</small></div><div class="smt-cardbody"><span class="smt-kicker">01 / PRODUCTION PLANNING</span><h2>SMT Capacity Calculator</h2><p>Estimate throughput, identify bottlenecks and export your production plan.</p><a class="smt-link" style="color:#ffffff!important;background:#b83238!important;display:inline-block;padding:10px 18px;border-radius:4px;text-decoration:none!important" href="/smt-tools/capacity-calculator/">Open calculator →</a></div></article><article><div class="smt-preview"><span>EQUIPMENT INSPECTION</span><strong>7 <small>equipment types</small></strong><div class="smt-ticks">✓ Machine identity<br>✓ Safety and condition<br>✓ Operational evidence</div></div><div class="smt-cardbody"><span class="smt-kicker">02 / EQUIPMENT PROCUREMENT</span><h2>Used SMT Inspection Checklist</h2><p>Document machine condition, critical risks and acceptance evidence.</p><a class="smt-link" style="color:#ffffff!important;background:#b83238!important;display:inline-block;padding:10px 18px;border-radius:4px;text-decoration:none!important" href="/smt-tools/used-smt-inspection-checklist/">Open checklist →</a></div></article><article><div class="smt-preview"><span>LINE CONFIGURATION</span><strong>7 <small>core process stages</small></strong><div class="smt-ticks">✓ Placement capacity<br>✓ Station requirements<br>✓ Single or double-sided assembly</div><small>Illustrative configuration</small></div><div class="smt-cardbody"><span class="smt-kicker">03 / LINE ENGINEERING</span><h2>SMT Line Configuration Planner</h2><p>Build a preliminary equipment list from production requirements and validate line throughput.</p><a class="smt-link" href="/smt-tools/line-configuration-planner/">Open planner →</a></div></article></div><div class="smt-footer"><strong>Built by Solisn. Open to everyone.</strong><p>Review our <a href="https://github.com/wenyiyi/solisn-smt-tools">open-source methodology</a> or <a href="/contact/">contact our team</a> for equipment sourcing.</p></div>
+<style>
+/* Solisn tools hub — isolated presentation, no external assets. */
+.solisn-hub .stx{--ink:#182631;--muted:#526373;--red:#b83238;--edge:#dce3e8;--paper:#f4f6f8;color:var(--ink);font-family:inherit;line-height:1.55}
+.solisn-hub .stx *{box-sizing:border-box}
+.solisn-hub .stx a{text-decoration:none}
+.solisn-hub .stx a:focus-visible{outline:3px solid var(--red);outline-offset:5px}
+.solisn-hub .stx h2,.solisn-hub .stx h3,.solisn-hub .stx p{margin:0}
+.stx .stx-hero{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:1.15fr 1fr;align-items:center;gap:36px;padding:clamp(28px,5vw,68px);min-height:350px;background:#172630;color:#fff;border-radius:8px}
+.stx .stx-hero:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 92% 18%,#38515e 0,transparent 57%),linear-gradient(90deg,transparent 49%,#ffffff09 50%,transparent 51%),linear-gradient(0deg,transparent 49%,#ffffff09 50%,transparent 51%);background-size:auto,36px 36px,36px 36px;pointer-events:none}
+.stx .stx-overline{display:flex;align-items:center;gap:9px;font-size:11px;letter-spacing:.15em;font-weight:700;text-transform:uppercase;color:#bdcad2}
+.stx .stx-overline:before{content:"";width:24px;height:2px;background:#e16a6e}
+.stx .stx-hero h2{font-size:clamp(32px,4.3vw,62px);font-weight:700;letter-spacing:-.044em;line-height:1.06;color:#fff;margin:18px 0 20px}
+.stx .stx-hero h2 span{color:#c6d3da}
+.stx .stx-hero p{font-size:clamp(15px,1.4vw,18px);color:#d2dce2;max-width:440px}
+.stx .stx-hero .stx-jump{display:inline-flex;align-items:center;gap:24px;margin-top:28px;padding:12px 19px;background:var(--red);color:#fff;border-radius:4px;font-weight:650;font-size:14px;transition:background .2s ease}
+.stx .stx-jump:hover{background:#96272d}
+.stx .stx-diagram{position:relative;min-width:0;border:1px solid #ffffff26;background:#10202c80;border-radius:6px;padding:20px;overflow:hidden}
+.stx .stx-diagram-head{display:flex;justify-content:space-between;gap:8px;align-items:center;color:#b9cbd5;font-size:10px;font-weight:700;letter-spacing:.1em}
+.stx .stx-diagram-head span:last-child{color:#e1a1a3}
+.stx .stx-diagram svg{width:100%;height:auto;display:block;margin:15px 0 5px}
+.stx .stx-diagram-foot{display:flex;gap:8px;justify-content:space-between;color:#aabdc8;font-size:10px;letter-spacing:.08em}
+.stx .stx-scan{animation:stx-scan 2.7s .45s ease-in-out 2 both}
+@keyframes stx-scan{0%{transform:translateX(-12px);opacity:0}20%{opacity:1}80%{opacity:1}100%{transform:translateX(250px);opacity:0}}
+.stx .stx-benefits{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;padding:18px 2px;border-bottom:1px solid var(--edge);font-size:13px;color:var(--muted);font-weight:600}
+.stx .stx-benefits span{display:inline-flex;align-items:center;gap:8px}
+.stx .stx-benefits span:before{content:"✓";font-size:13px;color:var(--red);font-weight:800}
+.stx .stx-section{padding-top:clamp(36px,5vw,60px);scroll-margin-top:100px}
+.stx .stx-section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:22px}
+.stx .stx-eyebrow{display:block;color:var(--red);font-size:11px;letter-spacing:.14em;font-weight:750;margin-bottom:8px}
+.stx .stx-section-head h2{font-size:clamp(25px,3vw,36px);line-height:1.12;letter-spacing:-.025em;color:var(--ink)}
+.stx .stx-section-head p{font-size:14px;color:var(--muted)}
+.stx .stx-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.stx .stx-card{display:flex;flex-direction:column;min-width:0;border:1px solid var(--edge);border-radius:8px;background:white;overflow:hidden;transition:transform .24s ease,box-shadow .24s ease,border-color .24s ease}
+.stx .stx-card:focus-within{border-color:var(--red);box-shadow:0 10px 24px #18263114}
+.stx .stx-preview{position:relative;display:flex;align-items:center;justify-content:center;min-height:178px;aspect-ratio:1.65;background:#edf1f4;overflow:hidden;padding:18px;background-image:linear-gradient(#5364770a 1px,transparent 1px),linear-gradient(90deg,#5364770a 1px,transparent 1px);background-size:20px 20px}
+.stx .stx-index{position:absolute;top:13px;left:14px;color:#627483;font-size:11px;letter-spacing:.13em;font-weight:700}
+.stx .stx-ui{width:90%;max-width:240px;min-width:0;background:#fff;border:1px solid #d4dde3;border-radius:5px;padding:12px 14px;box-shadow:0 6px 14px #1626310c;transition:transform .25s ease}
+.stx .stx-ui-label{font-size:9px;font-weight:750;letter-spacing:.11em;color:#657787}
+.stx .stx-value{display:block;font-size:clamp(23px,2.6vw,33px);letter-spacing:-.04em;line-height:1.3;color:var(--ink)}
+.stx .stx-value small{font-size:11px;font-weight:500;color:var(--muted);letter-spacing:0}
+.stx .stx-bars{height:36px;display:flex;align-items:end;gap:8px;border-bottom:1px solid var(--edge)}
+.stx .stx-bars i{flex:1;background:#b9c8d2;height:var(--h);border-radius:2px 2px 0 0;transform-origin:bottom;animation:stx-rise .7s ease-out both}
+.stx .stx-bars i:nth-child(2){background:var(--red);animation-delay:.12s}
+.stx .stx-bars i:nth-child(3){animation-delay:.24s}
+.stx .stx-bars i:nth-child(4){animation-delay:.36s}
+@keyframes stx-rise{from{transform:scaleY(.12)}to{transform:scaleY(1)}}
+.stx .stx-example{display:block;margin-top:8px;font-size:10px;color:#637585}
+.stx .stx-check{display:flex;align-items:center;gap:7px;color:#465a69;font-size:11px;margin-top:6px}
+.stx .stx-check i{font-style:normal;border-radius:2px;background:#e5eee9;color:#286449;font-size:10px;font-weight:700;width:15px;height:15px;text-align:center;line-height:15px}
+.stx .stx-line{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:center;gap:4px;margin:13px 0 5px}
+.stx .stx-machine{height:32px;border:1px solid #aabac4;border-top:3px solid #889eac;position:relative;background:#e6edf1;border-radius:3px}
+.stx .stx-machine:after{content:"";position:absolute;top:7px;left:20%;right:20%;height:9px;border:1px solid #aabac4;background:#fff}
+.stx .stx-machine:nth-child(3){border-top-color:var(--red)}
+.stx .stx-card-body{display:flex;flex-direction:column;flex:1;padding:22px 20px 19px}
+.stx .stx-category{color:var(--red);font-size:10px;font-weight:750;letter-spacing:.11em}
+.stx .stx-card h3{font-size:clamp(19px,2vw,24px);line-height:1.18;letter-spacing:-.025em;color:var(--ink);margin:9px 0 12px}
+.stx .stx-card p{font-size:14px;color:var(--muted);margin-bottom:19px;line-height:1.55}
+.stx .stx-detail{display:flex;flex-wrap:wrap;gap:5px 12px;margin:auto 0 16px;color:#526373;font-size:11px;line-height:1.4}
+.stx .stx-detail span+span:before{content:"·";margin-right:9px;color:#9aaab4}
+.stx .stx-action{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:47px;border-top:1px solid var(--edge);padding-top:12px;color:var(--red)!important;font-weight:700;font-size:14px}
+.stx .stx-action b{display:grid;place-items:center;width:32px;height:32px;background:#f7e8e9;border-radius:50%;font-size:18px;line-height:1;transition:transform .2s ease,background .2s ease,color .2s ease}
+.stx .stx-action:hover b,.stx .stx-action:focus-visible b{transform:translateX(3px);background:var(--red);color:white}
+.stx .stx-support{display:flex;align-items:center;justify-content:space-between;gap:20px;border:1px solid var(--edge);background:var(--paper);padding:clamp(20px,3vw,32px);margin-top:36px;border-radius:6px}
+.stx .stx-support h2{font-size:20px;color:var(--ink);margin-bottom:7px;letter-spacing:-.015em}
+.stx .stx-support p{font-size:14px;color:var(--muted)}
+.stx .stx-support a{color:var(--red);font-weight:650}
+.stx .stx-support a:hover{text-decoration:underline}
+.stx .stx-contact{flex:none;display:inline-flex;padding:10px 16px;border:1px solid #b83238;border-radius:4px;font-size:13px;white-space:nowrap}
+.solisn-hub:has(.stx) .smt-feedback-panel{margin-top:28px;padding:22px 0 0;border-top:1px solid #dce3e8}
+.solisn-hub:has(.stx) .smt-feedback-panel>h2{font-size:20px;letter-spacing:-.02em}
+.solisn-hub:has(.stx) .smt-feedback-panel>p{font-size:14px;color:#526373}
+@media(hover:hover) and (pointer:fine){.stx .stx-card:hover{transform:translateY(-5px);box-shadow:0 14px 32px #18263115;border-color:#bdc9d0}.stx .stx-card:hover .stx-ui{transform:translateY(-3px)}}
+@media(max-width:960px){.stx .stx-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.stx .stx-hero{gap:24px;padding:32px;min-height:0}}
+@media(max-width:680px){.stx .stx-hero{grid-template-columns:1fr;padding:26px 22px;gap:26px}.stx .stx-grid{grid-template-columns:1fr}.stx .stx-preview{aspect-ratio:2;min-height:164px}.stx .stx-section-head,.stx .stx-support{align-items:flex-start;flex-direction:column;gap:12px}.stx .stx-benefits{gap:8px 16px;font-size:12px}.stx .stx-diagram{padding:14px}.stx .stx-card-body{padding:20px}.stx .stx-card h3{font-size:23px}}
+@media(prefers-reduced-motion:reduce){.stx *{animation:none!important;transition:none!important;transform:none!important}.stx .stx-scan{display:none}}
+</style>
+<div class="stx">
+<section class="stx-hero" aria-label="SMT engineering tools">
+<div><span class="stx-overline">SOLISN / ENGINEERING RESOURCES</span><h2>Make smarter<br><span>SMT decisions.</span></h2><p>Plan your capacity, configure your SMT line, then inspect used equipment before purchase.</p><a class="stx-jump" href="#smt-tool-library">Explore tools <span aria-hidden="true">↓</span></a></div>
+<div class="stx-diagram" aria-hidden="true"><div class="stx-diagram-head"><span>ASSEMBLY WORKFLOW</span><span>ENGINEERING VIEW</span></div>
+<svg viewBox="0 0 320 170" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g stroke="#506775" stroke-width=".6" stroke-dasharray="3 5"><path d="M5 30H315M5 70H315M5 110H315M5 150H315M40 8V162M120 8V162M200 8V162M280 8V162"/></g>
+<g stroke="#6a8495" stroke-width="1.2"><path d="M10 98H310M10 110H310"/><path d="M24 116V128M104 116V128M185 116V128M295 116V128"/><path d="M10 137H310" stroke-dasharray="2 4"/></g>
+<g fill="#263e4b" stroke="#8ca5b3" stroke-width="1.4"><rect x="16" y="61" width="52" height="53" rx="3"/><rect x="88" y="50" width="59" height="64" rx="3"/><rect x="168" y="57" width="57" height="57" rx="3"/><rect x="244" y="64" width="60" height="50" rx="3"/></g>
+<g fill="#152632" stroke="#75909e"><rect x="24" y="71" width="36" height="22" rx="2"/><rect x="96" y="59" width="43" height="28" rx="2"/><rect x="176" y="65" width="41" height="25" rx="2"/><rect x="252" y="73" width="44" height="18" rx="2"/></g>
+<g stroke="#c5d7e0" stroke-width="1.2"><path d="M31 85h22m50-14h29m-15-7v15m66 1h26m51 2h29"/><path d="M35 103h14m58 0h18m61 0h18m57 0h24"/></g>
+<g fill="#ec8587"><circle cx="55" cy="103" r="2.5"/><circle cx="135" cy="103" r="2.5"/><circle cx="211" cy="103" r="2.5"/><circle cx="291" cy="103" r="2.5"/></g>
+<g fill="#aebfca" font-size="8" font-family="Arial,sans-serif" text-anchor="middle" letter-spacing="1"><text x="42" y="149">PRINT</text><text x="118" y="149">PLACE</text><text x="197" y="149">REFLOW</text><text x="274" y="149">INSPECT</text></g>
+<g stroke="#b7cbd5" stroke-width="1.2" opacity=".75"><path d="M70 99h15m-4-4 4 4-4 4M149 99h16m-4-4 4 4-4 4M227 99h14m-4-4 4 4-4 4"/></g>
+<g class="stx-scan"><rect x="18" y="32" width="1.8" height="90" fill="#f09a9c"/><rect x="8" y="32" width="10" height="90" fill="#dc484b" opacity=".14"/></g></svg>
+<div class="stx-diagram-foot"><span>01 — 04 / CORE PROCESS</span><span>ILLUSTRATIVE</span></div></div></section>
+<div class="stx-benefits"><span>Free to use</span><span>No registration required</span><span>Open source</span></div>
+<section class="stx-section" id="smt-tool-library"><div class="stx-section-head"><div><span class="stx-eyebrow">THE TOOLKIT</span><h2>Plan. Configure. Inspect.</h2></div><p>Three connected tools / Start at any step</p></div>
+<div class="stx-grid">
+<article class="stx-card"><div class="stx-preview" aria-hidden="true"><span class="stx-index">01 / CAPACITY</span><div class="stx-ui"><span class="stx-ui-label">ESTIMATED DAILY OUTPUT</span><strong class="stx-value">1,002 <small>boards</small></strong><div class="stx-bars"><i style="--h:75%"></i><i style="--h:56%"></i><i style="--h:90%"></i><i style="--h:68%"></i></div><small class="stx-example">Illustrative capacity estimate</small></div></div><div class="stx-card-body"><span class="stx-category">PRODUCTION PLANNING</span><h3>SMT Capacity Calculator</h3><p>Estimate throughput, identify bottlenecks and export your production plan.</p><div class="stx-detail"><span>Throughput</span><span>Bottlenecks</span></div><a class="stx-action" href="/smt-tools/capacity-calculator/">Open calculator <b aria-hidden="true">→</b></a></div></article>
+<article class="stx-card"><div class="stx-preview" aria-hidden="true"><span class="stx-index">02 / CONFIGURATION</span><div class="stx-ui"><span class="stx-ui-label">LINE CONFIGURATION</span><strong class="stx-value">7 <small>core process stages</small></strong><div class="stx-line"><i class="stx-machine"></i><i class="stx-machine"></i><i class="stx-machine"></i><i class="stx-machine"></i></div><small class="stx-example">Illustrative equipment layout</small></div></div><div class="stx-card-body"><span class="stx-category">LINE ENGINEERING</span><h3>SMT Line Configuration Planner</h3><p>Build a preliminary equipment list from production requirements and validate line throughput.</p><div class="stx-detail"><span>Equipment selection</span><span>Line layout</span></div><a class="stx-action" href="/smt-tools/smt-line-configuration-planner/">Open planner <b aria-hidden="true">→</b></a></div></article>
+<article class="stx-card"><div class="stx-preview" aria-hidden="true"><span class="stx-index">03 / INSPECTION</span><div class="stx-ui"><span class="stx-ui-label">EQUIPMENT INSPECTION</span><strong class="stx-value">7 <small>equipment types</small></strong><div class="stx-check"><i>✓</i>Machine identity</div><div class="stx-check"><i>✓</i>Safety and condition</div><div class="stx-check"><i>✓</i>Operational evidence</div></div></div><div class="stx-card-body"><span class="stx-category">EQUIPMENT PROCUREMENT</span><h3>Used SMT Inspection Checklist</h3><p>Document machine condition, critical risks and acceptance evidence.</p><div class="stx-detail"><span>Machine checks</span><span>Inspection report</span></div><a class="stx-action" href="/smt-tools/used-smt-inspection-checklist/">Open checklist <b aria-hidden="true">→</b></a></div></article>
+</div></section>
+<section class="stx-support"><div><span class="stx-eyebrow">BUILT BY SOLISN</span><h2>Open to everyone. Backed by real engineering.</h2><p>Review our <a href="https://github.com/wenyiyi/solisn-smt-tools">open-source methodology</a> or talk to our team about equipment sourcing and line planning.</p></div><a class="stx-contact" href="/contact/">Contact our team ↗</a></section>
+</div>
