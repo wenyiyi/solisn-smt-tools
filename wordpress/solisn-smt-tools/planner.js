@@ -37,12 +37,32 @@ function facility(v){
  for(const key of fields)if(!Number.isFinite(v[key])||v[key]<0)throw Error('Check facility parameters.');
  return {area:v.floorLength&&v.floorWidth?v.floorLength*v.floorWidth:0};
 }
+function installHelp(root){
+ const tip=document.createElement('div');tip.id='solisn-planner-help';tip.className='smt-planner-tooltip';tip.setAttribute('role','tooltip');tip.hidden=true;document.body.append(tip);
+ let active=null,pinned=false;
+ function close(){if(active){active.setAttribute('aria-expanded','false');active.removeAttribute('aria-describedby');}active=null;pinned=false;tip.hidden=true;}
+ function open(btn,pin=false){if(active!==btn)close();active=btn;pinned=pin;tip.textContent=btn.dataset.planHelp;tip.hidden=false;btn.setAttribute('aria-expanded','true');btn.setAttribute('aria-describedby',tip.id);const rect=btn.getBoundingClientRect(),w=tip.offsetWidth,h=tip.offsetHeight;tip.style.left=Math.max(8,Math.min(rect.left,window.innerWidth-w-8))+'px';tip.style.top=Math.max(8,Math.min(rect.bottom+8+h<=window.innerHeight-8?rect.bottom+8:rect.top-h-8,window.innerHeight-h-8))+'px';}
+ for(const btn of root.querySelectorAll('[data-plan-help]')){
+  btn.setAttribute('aria-controls',tip.id);
+  btn.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'&&!(active===btn&&pinned))open(btn);});
+  btn.addEventListener('pointerleave',()=>{if(active===btn&&!pinned)close();});
+  btn.addEventListener('focus',()=>{if(active!==btn)open(btn);});
+  btn.addEventListener('blur',()=>{if(active===btn&&!pinned)close();});
+  btn.addEventListener('click',()=>{if(active===btn&&pinned)close();else open(btn,true);});
+ }
+ document.addEventListener('pointerdown',e=>{if(active&&!active.contains(e.target)&&!tip.contains(e.target))close();});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&active)close();});
+ document.addEventListener('scroll',close,true);window.addEventListener('resize',close);
+ return close;
+}
 function init(){
  const form=document.querySelector('[data-smt-planner]');if(!form||form.dataset.ready)return;form.dataset.ready='1';const root=form.closest('.solisn-tool'),q=s=>root.querySelector(s),field=n=>form.elements.namedItem(n),tool='line_planner',track=(name)=>window.solisnTrack?.(name,{tool_name:tool});window.solisnTrackView?.('smt_tool_view',{tool_name:tool});
- const result=q('[data-plan-results]'),summary=q('[data-plan-summary]'),status=q('[data-plan-status]'),download=q('[data-plan-download]'),print=q('[data-plan-print]');let rows=[];
+ const closeHelp=installHelp(root);const result=q('[data-plan-results]'),summary=q('[data-plan-summary]'),status=q('[data-plan-status]'),download=q('[data-plan-download]'),print=q('[data-plan-print]');let rows=[];const steps=[...root.querySelectorAll('[data-plan-step]')];
+ const showStep=(step,move=true)=>{if(step!==1&&!rows.length)return;closeHelp();q('[data-plan-inputs]').hidden=step!==1;result.hidden=step===1;q('[data-plan-equipment]').hidden=step!==2;q('[data-plan-review-panel]').hidden=step!==3;for(const btn of steps){const n=Number(btn.dataset.planStep);btn.disabled=n!==1&&!rows.length;if(n===step)btn.setAttribute('aria-current','step');else btn.removeAttribute('aria-current');}if(move){const target=steps[step-1];target.focus({preventScroll:true});target.scrollIntoView({block:'nearest',behavior:'auto'});}};
+ for(const btn of steps)btn.addEventListener('click',()=>showStep(Number(btn.dataset.planStep)));q('[data-plan-edit]').onclick=()=>showStep(1);q('[data-plan-review]').onclick=()=>showStep(3);q('[data-plan-back-equipment]').onclick=()=>showStep(2);
  const num=['target','days','panel','length','width','front','back','sides','hours','change','eff','yield','cph','loaderRate','printerRate','spiRate','ovenRate','aoiRate','unloaderRate','floorLength','floorWidth','connectedPower','airDemand'],read=()=>Object.fromEntries([...num.map(n=>[n,field(n).valueAsNumber===undefined?Number(field(n).value):field(n).valueAsNumber]),...['condition','spi','aoi','dip','brand'].map(n=>[n,field(n).value])]);
  const sync=()=>{const double=field('sides').value==='2';q('[data-plan-back]').hidden=!double;field('back').disabled=!double;field('spiRate').disabled=field('spi').value==='no';field('aoiRate').disabled=field('aoi').value==='no';};
- const invalidate=()=>{rows=[];result.hidden=true;download.disabled=print.disabled=true;summary.textContent='Generate a configuration to see results.';q('[data-plan-detail]').textContent='';status.textContent='';};
+ const invalidate=()=>{rows=[];download.disabled=print.disabled=true;summary.textContent='';q('[data-plan-detail]').textContent='';status.textContent='';showStep(1,false);};
  const fmt=n=>n.toLocaleString('en-US',{maximumFractionDigits:1});
  const node=(tag,value)=>{const e=document.createElement(tag);e.textContent=value;return e;};
  function calculate(){
@@ -70,16 +90,16 @@ function init(){
   q('[data-plan-email]').href='mailto:sales@smtmachinepro.com?subject='+encodeURIComponent('SMT line configuration request')+'&body='+encodeURIComponent(brief);
   rows=[['SMT line configuration','Preliminary engineering estimate'],...Object.entries(v).filter(([k])=>k!=='back'||v.sides===2),['Good boards/day',r.daily],['Minimum nominal CPH',r.cph],['Panel passes/hour',r.panels],['Equipment','Initial quantity','Verification'],...r.stations,['Placement examples','Nominal CPH','Theoretical units'],...options.map(m=>[m.name,m.speed,m.qty]),['Planning reserve','Placement units','Nominal CPH','Target panel passes/hour'],...scenarios.map(s=>[s.reserve+'%',s.units,s.nominal,s.panels]),['Station','Entered or theoretical nominal panel passes/hour','Requirement coverage'],...balance.rows.map(s=>[s.name,s.rate||'Not provided',s.ratio===null?'Unknown':fmt(s.ratio*100)+'%']),['Entered floor area (m²)',space.area||'Not provided'],['Notes',notes]];
   const baseRows=rows.slice();
-  if(window.solisnLineBuilder)window.solisnLineBuilder.mount(root,v,r,(selected,extra)=>{rows=[...baseRows,...selected];q('[data-plan-brief]').value=brief+extra;q('[data-plan-email]').href='mailto:sales@smtmachinepro.com?subject='+encodeURIComponent('SMT line configuration request')+'&body='+encodeURIComponent(brief+extra);},track);
-  result.hidden=false;download.disabled=print.disabled=false;status.textContent='Configuration generated. Confirm equipment specifications before purchase.';return true;
-  }catch(e){status.textContent=e.message;return false;}
+  if(!window.solisnLineBuilder)throw Error('Equipment configurator could not load. Refresh and try again.');window.solisnLineBuilder.mount(root,v,r,(selected,extra)=>{rows=[...baseRows,...selected];q('[data-plan-brief]').value=brief+extra;q('[data-plan-email]').href='mailto:sales@smtmachinepro.com?subject='+encodeURIComponent('SMT line configuration request')+'&body='+encodeURIComponent(brief+extra);q('[data-plan-review-summary]').textContent=q('[data-line-summary]').textContent;const review=q('[data-plan-review-list]');review.replaceChildren(...[...q('[data-line-list]').children].map(card=>card.cloneNode(true)));for(const a of review.querySelectorAll('a'))a.onclick=()=>track('smt_equipment_click');const invalid=selected[0]?.[1]?.startsWith('Invalid selection');download.disabled=print.disabled=q('[data-plan-copy]').disabled=!!invalid;const email=q('[data-plan-email]');if(invalid){email.removeAttribute('href');email.setAttribute('aria-disabled','true');}else email.removeAttribute('aria-disabled');},track);
+  download.disabled=print.disabled=false;status.textContent='Configuration generated. Confirm equipment specifications before purchase.';showStep(2);return true;
+  }catch(e){invalidate();status.textContent=e.message;return false;}
  }
- form.addEventListener('input',()=>{sync();invalidate()});form.addEventListener('change',()=>{sync();invalidate()});form.addEventListener('submit',e=>{e.preventDefault();if(calculate())track('smt_line_plan_generate')});
- q('[data-plan-reset]').onclick=()=>{form.reset();sync();invalidate()};q('[data-plan-example]').onclick=()=>{form.reset();sync();calculate()};
+ form.addEventListener('input',()=>{sync();invalidate()});form.addEventListener('change',()=>{sync();invalidate()});form.addEventListener('invalid',e=>{const details=e.target.closest('details');if(details)details.open=true;},true);form.addEventListener('submit',e=>{e.preventDefault();if(rows.length){showStep(2);return;}if(calculate())track('smt_line_plan_generate')});
+ q('[data-plan-reset]').onclick=()=>{form.reset();sync();invalidate()};q('[data-plan-example]').onclick=()=>{form.reset();sync();if(calculate())track('smt_line_plan_generate')};
  download.onclick=()=>{if(!rows.length)return;const csv=rows.map(r=>r.map(x=>'"'+String(x).replaceAll('"','""')+'"').join(',')).join('\r\n'),url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'})),a=node('a','');a.href=url;a.download='solisn-line-plan.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);track('smt_report_download')};
  print.onclick=()=>{if(rows.length)window.print()};
- q('[data-plan-copy]').onclick=async()=>{try{await navigator.clipboard.writeText(q('[data-plan-brief]').value);q('[data-plan-copy-status]').textContent='Copied. Paste into your inquiry.';}catch{q('[data-plan-brief]').focus();q('[data-plan-brief]').select();q('[data-plan-copy-status]').textContent='Select and copy the highlighted summary.';}};
- q('[data-plan-email]').addEventListener('click',()=>track('smt_inquiry_start'));q('[data-plan-inquiry]').addEventListener('click',()=>track('smt_inquiry_start'));sync();
+ q('[data-plan-copy]').onclick=async()=>{try{await navigator.clipboard.writeText(q('[data-plan-brief]').value);q('[data-plan-copy-status]').textContent='Copied. Paste into your inquiry.';}catch{q('[data-plan-brief]').closest('details').open=true;q('[data-plan-brief]').focus();q('[data-plan-brief]').select();q('[data-plan-copy-status]').textContent='Select and copy the highlighted summary.';}};
+ q('[data-plan-email]').addEventListener('click',e=>{if(q('[data-plan-email]').getAttribute('aria-disabled')==='true'){e.preventDefault();return;}track('smt_inquiry_start')});q('[data-plan-inquiry]').addEventListener('click',()=>track('smt_inquiry_start'));sync();showStep(1,false);
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
