@@ -61,3 +61,7 @@ Calculation and report generation run in the browser. Drafts and temporary hando
 ## License and contact
 
 [MIT](LICENSE). Website: https://smtmachinepro.com/ · Email: sales@smtmachinepro.com
+
+## Feedback and issues
+
+For bug reports, calculation discrepancies, or suggestions, open a [GitHub issue](https://github.com/wenyiyi/solisn-smt-tools/issues). Please include the tool, steps and sample inputs, expected and actual results, and browser. Issues are public; omit confidential production data.
