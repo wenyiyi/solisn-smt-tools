@@ -2,24 +2,18 @@ name: Core tests
 on:
   push:
   pull_request:
+permissions:
+  contents: read
 jobs:
   test:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
           node-version: '22'
-      - name: Validate JavaScript syntax
-        run: |
-          node --check core.mjs
-          node --check app.mjs
-          node --check test.mjs
-      - name: Run core assertions
-        run: node test.mjs
-      - name: Check WordPress PHP and JavaScript
-        run: |
-          for file in wordpress/*/*.php; do php -l "$file"; done
-          for file in wordpress/*/*.js; do node --check "$file"; done
-      - name: Test shipped WordPress tools and directory
-        run: node --test tests/*.test.mjs
+      - name: Run syntax checks and regression tests
+        run: bash ops/check.sh

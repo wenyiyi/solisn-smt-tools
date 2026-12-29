@@ -43,18 +43,25 @@ All tools offer CSV and browser printing. The original three tools also include 
 
 The repository contains public tool code and settings. It excludes customer records, live form definitions, private feedback, credentials and unrelated WordPress configuration. Analytics, the theme and the site's inquiry backend are external integrations. The root static demo (`index.html`, `app.mjs`, `core.mjs`) predates the WordPress version.
 
+## Automatic releases
+
+[Sync live SMT tools](https://github.com/wenyiyi/solisn-smt-tools/actions/workflows/sync.yml) checks production at minutes 17 and 47 of every hour. GitHub can delay scheduled runs. Use **Run workflow** on `main` for an immediate check. The direction is WordPress → GitHub. The workflow cannot deploy to WordPress or roll back a live edit.
+
+The read-only [export plugin](ops/solisn-tools-export.php) uses GitHub OIDC and the JWT library bundled with the site's Google Site Kit plugin. It accepts this repository's `main` sync workflow only. It exports the seven published pages, the first HTML block of the directory, selected SEO fields and the listed tool, schema and contact sources. The live directory block supplies `hub.html`. Media uploads, the product database, inquiries, drafts and unrelated plugins are outside the snapshot. Review any new file or URL manually before extending the allowlist. Keep credentials and private data out of these public files.
+
+A changed snapshot runs [the same checks as CI](ops/check.sh) in a separate read-only job. A clean runner re-reads production and compares the tested digest before pushing the commit and patch tag together. It updates this version, the changelog and the GitHub Release. The WordPress plugin header follows the installed plugin independently. Unchanged snapshots produce no release.
+
+On failure, inspect the failed step in Actions. Fix an invalid source on the site, then re-run from **Run workflow**. If a tracked WordPress file changed directly in Git, reconcile it with production and review its [baseline](ops/baseline.json) before re-enabling sync. A failed release after a successful tag push is retried using that tag. Disable the workflow in Actions to pause polling.
+
 ## Tests
 
 Run from the repository root with Node.js 22 and PHP 8. No npm packages are required.
 
 ```sh
-node test.mjs
-node --test tests/*.test.mjs
-for file in wordpress/*/*.js; do node --check "$file" || exit 1; done
-for file in wordpress/*/*.php; do php -l "$file" || exit 1; done
+bash ops/check.sh
 ```
 
-The first command runs the original demo assertions. The tests under [tests/](tests/) execute shipped calculations and page scripts, including the directory routes, catalog, input validation and CSV generation. The lightweight form stubs do not test browser rendering, print pagination, WooCommerce availability or delivery of real inquiries.
+The script lints PHP and JavaScript and runs the original demo assertions, snapshot checks and offline release simulations. The tests under [tests/](tests/) execute shipped calculations and page scripts, including the directory routes, catalog, input validation and CSV generation. The lightweight form stubs do not test browser rendering, print pagination, WooCommerce availability or delivery of real inquiries.
 
 ## Privacy, feedback and license
 

@@ -1,0 +1,106 @@
+name: Sync live SMT tools
+on:
+  schedule:
+    - cron: '17,47 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/sync.yml', 'ops/**']
+
+concurrency:
+  group: solisn-site-release
+  cancel-in-progress: false
+permissions: {}
+
+jobs:
+  snapshot:
+    if: github.repository == 'wenyiyi/solisn-smt-tools' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      id-token: write
+    outputs:
+      checksum: ${{ steps.fetch.outputs.checksum }}
+      verify: ${{ steps.plan.outputs.verify }}
+      artifact: ${{ steps.upload.outputs.artifact-id }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '22'
+      - name: Fetch the approved sources using GitHub OIDC
+        id: fetch
+        run: node ops/snapshot.mjs fetch "$RUNNER_TEMP/snapshot.json"
+      - name: Check for changes or a pending release
+        id: plan
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CHANGED: ${{ steps.fetch.outputs.changed }}
+        run: |
+          set -euo pipefail
+          latest=$(git tag --list --sort=-version:refname | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$' | sed -n '1p')
+          if [[ "$CHANGED" == true || "$GITHUB_EVENT_NAME" != schedule ]] ||
+             { [[ "$(git log -1 --format=%s "$latest")" == "Sync SMT tools $latest" ]] && ! gh release view "$latest" >/dev/null 2>&1; }; then
+            echo "verify=true" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        id: upload
+        if: steps.plan.outputs.verify == 'true'
+        with:
+          name: site-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/snapshot.json
+          retention-days: 1
+          if-no-files-found: error
+
+  test:
+    needs: snapshot
+    if: needs.snapshot.outputs.verify == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          artifact-ids: ${{ needs.snapshot.outputs.artifact }}
+          merge-multiple: true
+          path: ${{ runner.temp }}/site
+      - name: Test the exact candidate in a read-only job
+        env:
+          EXPECTED_CHECKSUM: ${{ needs.snapshot.outputs.checksum }}
+        run: |
+          node ops/snapshot.mjs test "$RUNNER_TEMP/site/snapshot.json"
+          bash ops/check.sh
+
+  publish:
+    needs: [snapshot, test]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '22'
+      - name: Independently verify the live sources still match the tested snapshot
+        env:
+          EXPECTED_CHECKSUM: ${{ needs.snapshot.outputs.checksum }}
+        run: node ops/snapshot.mjs confirm
+      - name: Publish only changed tools or recover a missing release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash ops/release.sh

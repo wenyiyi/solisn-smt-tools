@@ -22,7 +22,7 @@ test('one directory, seven public URLs, matching links, schema and page assets',
   assert.equal(source.match(/<h1>/g).length, 1);
   assert.doesNotMatch(source, /wp:uagb\/forms|solisn-inquiry-modal-style/);
   const php = plugin('solisn-smt-tools.php');
-  assert.match(php, /Version: 3\.0\.0/);
+  assert.match(php, /^\s*\*\s*Version:\s*\d+\.\d+\.\d+\s*$/m);
   for (const page of tools) {
     assert.equal(page.url, hub.url + page.slug + '/');
     assert.ok(links.includes(page.url));
