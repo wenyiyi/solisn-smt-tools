@@ -1,5 +1,7 @@
 import { createHash } from 'node:crypto';
 import { appendFileSync, lstatSync, readFileSync, writeFileSync } from 'node:fs';
+import { setDefaultAutoSelectFamilyAttemptTimeout } from 'node:net';
+import { setTimeout as pause } from 'node:timers/promises';
 import { pathToFileURL } from 'node:url';
 
 const endpoint = 'https://smtmachinepro.com/wp-json/solisn-tools/v1/snapshot';
@@ -12,7 +14,7 @@ function check(ok, message) {
   if (!ok) throw new Error(message);
 }
 
-async function download() {
+export async function download() {
   const url = new URL(process.env.ACTIONS_ID_TOKEN_REQUEST_URL);
   url.searchParams.set('audience', endpoint);
   const result = await fetch(url, {
@@ -23,10 +25,23 @@ async function download() {
   const { value } = await result.json();
   check(typeof value === 'string' && value.length > 0, 'Missing GitHub identity');
   console.log('::add-mask::' + value);
-  const response = await fetch(endpoint, {
-    method: 'POST', headers: { 'X-Solisn-OIDC': value },
-    redirect: 'error', signal: AbortSignal.timeout(30000)
-  });
+  // Allow each address time to connect across regions. Never retry an access denial.
+  setDefaultAutoSelectFamilyAttemptTimeout(5000);
+  let response;
+  for (let attempt = 1; attempt <= 3; attempt++) {
+    try {
+      response = await fetch(endpoint, {
+        method: 'POST', headers: { 'X-Solisn-OIDC': value },
+        redirect: 'error', signal: AbortSignal.timeout(30000)
+      });
+      if (response.status < 500 || attempt === 3) break;
+      await response.body?.cancel();
+    } catch (error) {
+      if (attempt === 3) throw error;
+    }
+    console.log('Site temporarily unavailable. Retrying.');
+    await pause(attempt * 2000);
+  }
   check(response.ok, 'SMT snapshot unavailable: ' + response.status);
   const text = await response.text();
   check(text.length < 3000000, 'Snapshot size limit exceeded');
