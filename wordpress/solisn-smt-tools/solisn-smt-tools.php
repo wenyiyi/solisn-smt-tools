@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name: Solisn SMT Tools
- * Description: Free SMT capacity, equipment inspection and line planning tools.
- * Version: 2.5.7
+ * Description: Solisn SMT tool directory, production planning, inspection and shared styles for seven tools.
+ * Version: 3.0.0
  * Author: Solisn
  * License: MIT
  */
@@ -10,6 +10,9 @@ if (!defined('ABSPATH')) exit;
 add_action('wp_enqueue_scripts', function(){
  if (!is_singular('page')) return;
  $p=get_queried_object();
+ if (is_page(array(2749, 2865, 2750, 3267, 3270, 3266, 3271))) {
+  wp_enqueue_style('solisn-tool-sheets',plugins_url('tool-sheets.css',__FILE__),array(),'1.0.0');
+ }
  if (!$p || (!has_shortcode($p->post_content,'solisn_capacity') && !has_shortcode($p->post_content,'solisn_inspection') && !has_shortcode($p->post_content,'solisn_hub') && !has_shortcode($p->post_content,'solisn_planner'))) return;
  wp_enqueue_style('solisn-smt-tools',plugins_url('tools.css',__FILE__),array(),'2.5.4');
  wp_enqueue_script('solisn-placement-models',plugins_url('placement-models.js',__FILE__),array(),'2.3.2',true);
@@ -35,7 +38,7 @@ add_action('wp_enqueue_scripts', function(){
 add_shortcode('solisn_capacity',function(){return '<div class="solisn-tool">'.file_get_contents(__DIR__.'/capacity.html').'</div>';});
 add_shortcode('solisn_inspection',function(){return '<div class="solisn-tool">'.file_get_contents(__DIR__.'/inspection.html').'</div>';});
 
-add_shortcode('solisn_hub',function(){return '<div class="solisn-hub">'.file_get_contents(__DIR__.'/hub.html').'</div>';});
+add_shortcode('solisn_hub',function(){return file_get_contents(__DIR__.'/hub.html');});
 
 
 add_action('init',function(){

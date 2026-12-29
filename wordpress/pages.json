@@ -1,0 +1,90 @@
+[
+  {
+    "id": 2748,
+    "slug": "smt-tools",
+    "url": "https://smtmachinepro.com/smt-tools/",
+    "title": "SMT Tools",
+    "excerpt": "Use seven free SMT tools to estimate line capacity, compare equipment and ROI, check reflow and placement speeds, and inspect used machines.",
+    "source": "solisn-smt-tools/hub.html",
+    "rankMath": {
+      "rank_math_title": "Free SMT Calculators & Equipment Planning Tools | Solisn",
+      "rank_math_description": "Use seven free SMT tools to estimate line capacity, compare equipment and ROI, check reflow and placement speeds, and inspect used machines.",
+      "rank_math_focus_keyword": "SMT tools"
+    }
+  },
+  {
+    "id": 2749,
+    "slug": "capacity-calculator",
+    "url": "https://smtmachinepro.com/smt-tools/capacity-calculator/",
+    "title": "SMT Capacity Calculator",
+    "excerpt": "",
+    "source": "pages/capacity-calculator.html",
+    "rankMath": {
+      "rank_math_title": "Free SMT Capacity Calculator | Solisn",
+      "rank_math_description": "Estimate SMT production line capacity, identify bottlenecks and export a free throughput report using placement speed, cycle times and efficiency.",
+      "rank_math_focus_keyword": "SMT capacity calculator"
+    }
+  },
+  {
+    "id": 2865,
+    "slug": "smt-line-configuration-planner",
+    "url": "https://smtmachinepro.com/smt-tools/smt-line-configuration-planner/",
+    "title": "SMT Line Configuration Planner",
+    "excerpt": "",
+    "source": "pages/smt-line-configuration-planner.html",
+    "rankMath": {
+      "rank_math_title": "Free SMT Line Configuration Planner | Solisn",
+      "rank_math_description": "Plan your SMT line equipment, placement CPH, printer cycle time and inspection requirements for single- or double-sided assembly. Free planning tool.",
+      "rank_math_focus_keyword": "SMT line configuration planner"
+    }
+  },
+  {
+    "id": 2750,
+    "slug": "used-smt-inspection-checklist",
+    "url": "https://smtmachinepro.com/smt-tools/used-smt-inspection-checklist/",
+    "title": "Used SMT Equipment Inspection Checklist",
+    "excerpt": "",
+    "source": "pages/used-smt-inspection-checklist.html",
+    "rankMath": {
+      "rank_math_title": "Free Used SMT Equipment Inspection Checklist | Solisn",
+      "rank_math_description": "Free used SMT equipment inspection checklist with critical safety checks, machine condition, operating evidence and downloadable reports.",
+      "rank_math_focus_keyword": "used SMT equipment inspection checklist"
+    }
+  },
+  {
+    "id": 3267,
+    "slug": "machine-comparison",
+    "url": "https://smtmachinepro.com/smt-tools/machine-comparison/",
+    "title": "SMT Machine Comparison",
+    "excerpt": "Compare up to three SMT machines by board size, heating length or rated placement speed. Check configuration limits and open the source product pages.",
+    "source": "pages/machine-comparison.html",
+    "rankMath": {}
+  },
+  {
+    "id": 3270,
+    "slug": "equipment-roi-calculator",
+    "url": "https://smtmachinepro.com/smt-tools/equipment-roi-calculator/",
+    "title": "SMT Equipment ROI Calculator",
+    "excerpt": "Compare new and used SMT equipment by payback period, ROI, NPV and IRR. Include installation, annual operating costs and resale value in USD.",
+    "source": "pages/equipment-roi-calculator.html",
+    "rankMath": {}
+  },
+  {
+    "id": 3266,
+    "slug": "reflow-oven-calculator",
+    "url": "https://smtmachinepro.com/smt-tools/reflow-oven-calculator/",
+    "title": "Reflow Oven Throughput Calculator",
+    "excerpt": "Estimate reflow oven throughput in panels and boards per hour from belt speed, panel pitch and lane count. Check heated travel time and capacity margin.",
+    "source": "pages/reflow-oven-calculator.html",
+    "rankMath": {}
+  },
+  {
+    "id": 3271,
+    "slug": "placement-speed-calculator",
+    "url": "https://smtmachinepro.com/smt-tools/placement-speed-calculator/",
+    "title": "Pick and Place Speed Calculator",
+    "excerpt": "Calculate effective and running placements per hour (CPH) from a production run. Compare actual output with rated speed and your boards-per-hour target.",
+    "source": "pages/placement-speed-calculator.html",
+    "rankMath": {}
+  }
+]

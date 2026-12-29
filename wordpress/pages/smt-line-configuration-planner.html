@@ -1,0 +1,193 @@
+<!-- wp:html -->
+<style id="solisn-planner-design">@media screen{#post-2865{--lp-dark:#132838;--lp-red:#b9303b;--lp-edge:#d7e1e7;--lp-dim:#425a6a;--lp-pad:clamp(20px,3vw,34px)}#post-2865 .solisn-line-planner{background:transparent!important;margin:22px auto 16px;max-width:none;min-width:0;color:var(--lp-dark)}
+#post-2865 .smt-planner-steps{margin:0 0 12px;gap:0;border:1px solid var(--lp-edge);background:white;border-radius:10px;overflow:hidden}
+#post-2865 .smt-planner-steps button{display:flex;align-items:center;justify-content:center;gap:12px;line-height:1.3;padding:13px 6px;background:#fff;border:0;font-size:15px;letter-spacing:0;text-transform:none;color:var(--lp-dim);opacity:1}
+#post-2865 .smt-planner-steps button:focus-visible{outline:2px solid #d05050;outline-offset:-4px}
+#post-2865 .smt-planner-steps button+button{border-left:1px solid var(--lp-edge)}
+#post-2865 .smt-planner-steps button span{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#ebf0f4;margin:0;color:inherit;font-size:12px}
+#post-2865 .smt-planner-steps button[aria-current="step"]{color:var(--lp-red);background:#fff}
+#post-2865 .smt-planner-steps button[aria-current="step"] span{background:#b9303b;color:#fff!important}
+#post-2865 [data-plan-inputs]>.smt-toolbar{margin:12px 0}
+#post-2865 .smt-toolbar button{font-size:13px;text-transform:none;padding:8px 15px;min-height:38px}
+#post-2865 button[data-plan-example]{background:#fff;border:1px solid #b1c2cf;color:var(--lp-dark)}
+#post-2865 button[data-plan-example]:hover{background:#eaf0f4}
+#post-2865 .smt-plan-input-panel{border:1px solid var(--lp-edge);box-shadow:0 4px 14px #102a3a06;border-radius:12px;background:#fff}
+#post-2865 .smt-plan-input-panel h3{color:var(--lp-dark);font-size:19px;letter-spacing:-.02em}
+#post-2865 .smt-plan-input-panel :is(input,select){background:#f9fbfd;border-color:#bdccd5;color:#122c3f;font-size:16px}
+#post-2865 .smt-plan-input-panel :is(input,select):focus{border-color:#346588;outline:2px solid #a4c7df}
+#post-2865 :is(.solisn-line-planner>.smt-workflow-nav,.lp-notes,.lp-guide,.lp-intro){max-width:none}
+#post-2865 :is(.solisn-line-planner>h2,.lp-notes h2,.lp-guide h2){text-transform:none;font-size:clamp(20px,2vw,25px);font-weight:700;line-height:1.3;color:var(--lp-dark);letter-spacing:-.025em;margin:0 0 12px}
+#post-2865 .solisn-line-planner>h2{padding-top:26px;border-top:1px solid var(--lp-edge);margin-top:28px}
+#post-2865 :is(.solisn-line-planner>p,.lp-notes p,.lp-guide p){color:var(--lp-dim);font-size:15px;line-height:1.7;margin:0 0 12px}
+#post-2865 .lp-notes{scroll-margin-top:120px;background:white;border:1px solid var(--lp-edge);border-radius:12px;padding:var(--lp-pad);margin:24px 0}
+#post-2865 .lp-notes>p{margin:0 0 18px}
+#post-2865 .lp-model{display:grid;grid-template-columns:18% 1fr 23%;align-items:start;gap:18px;padding:18px 0;border-top:1px solid var(--lp-edge);line-height:1.5}
+#post-2865 .lp-model:last-child{padding-bottom:0}
+#post-2865 .lp-model p{margin:0}
+#post-2865 .lp-model h3{font-size:17px;text-transform:none;color:var(--lp-dark);margin:0}
+#post-2865 :is(.lp-guide,.lp-notes) a{color:#9f2430;text-decoration:underline;text-underline-offset:3px;font-weight:600;font-size:14px}
+#post-2865 .lp-guide>div{display:grid;grid-template-columns:31% 1fr;gap:28px;padding:28px 0;border-top:1px solid var(--lp-edge)}
+#post-2865 .lp-guide>div p{margin:0}
+#post-2865 .lp-guide>div.lp-example{padding:26px;background:#eaf0f4;border:0;border-radius:10px}
+#post-2865 .lp-example strong{color:#122c3f}
+@media(max-width:1150px){
+#post-2865 .smt-planner-perks{display:grid;gap:3px}
+#post-2865 .smt-planner-hero{column-gap:16px}
+#post-2865 .smt-planner-hero p{padding-left:16px}
+}
+@media(max-width:850px){
+#post-2865 .entry-header{padding:24px var(--lp-pad) 0;min-height:0}
+#post-2865 .smt-plan-input-grid{grid-template-columns:minmax(0,1fr)}
+#post-2865 .smt-planner-perks span{font-size:11px}
+#post-2865 .lp-intro p{font-size:14px}
+#post-2865 .lp-intro a{font-size:12px}
+#post-2865 .lp-intro{padding:12px var(--lp-pad) 18px}
+#post-2865 .lp-drawing{display:none}
+#post-2865 .smt-planner-hero{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding-bottom:12px}
+#post-2865 .smt-planner-hero p{border:0;padding:0;max-width:none}
+#post-2865 .smt-planner-perks{display:flex;gap:4px 12px}
+#post-2865 .lp-model,#post-2865 .lp-guide>div{grid-template-columns:1fr;gap:8px}
+#post-2865 .lp-guide h2{margin:0}
+#post-2865 .smt-planner-steps button{flex-direction:column;gap:5px;font-size:12px;padding:10px 2px;text-align:center;min-width:0;white-space:normal}
+#post-2865 .smt-planner-steps{grid-template-columns:repeat(3,minmax(0,1fr))}
+#post-2865 .smt-workflow-nav{gap:5px 14px;padding:10px}
+#post-2865 .smt-workflow-nav a+a:before{content:none}
+#post-2865 .smt-workflow-nav a{font-size:12px}
+#post-2865 .smt-plan-input-panel{padding:16px}
+}
+}@media screen{
+body.page-id-2865 #primary{margin:22px 0 40px}
+#post-2865{background:white;box-shadow:none;padding:clamp(20px,3vw,40px) clamp(16px,3.2vw,48px)!important;color:#162b3b;min-width:0}
+#post-2865 .entry-header{margin:0 0 12px;padding:0;min-height:0;background:none}
+#post-2865 .entry-title{font-size:clamp(27px,3vw,38px);line-height:1.13;font-weight:650;letter-spacing:-.035em;text-transform:none;margin:0;padding:0;color:#142836}
+#post-2865 .entry-content{font:16px/1.56 Arial,sans-serif;color:#203441}
+#post-2865 .sllead{font-size:17px;color:#455766;max-width:83ch;margin:0 0 20px;line-height:1.5}
+#post-2865 .entry-content :is(h2,h3){text-transform:none;color:#172b39;line-height:1.28;letter-spacing:-.02em;font-weight:650}
+#post-2865 .entry-content h2{font-size:21px}
+#post-2865 .entry-content h3{font-size:17px}
+#post-2865 .entry-content :is(.slref,.slcopy) a{color:#125479;text-decoration:underline;text-underline-offset:3px}
+#post-2865 .entry-content :is(a,button,select,input,summary):focus-visible{outline:2px solid #146e9f;outline-offset:2px}
+#post-2865 .slref{display:flex;gap:10px 24px;flex-wrap:wrap;padding:18px 0;border-top:1px solid #c7d0d6;margin:24px 0 0;font-size:15px}
+#post-2865 .slcopy{margin:30px 0 20px;border-top:1px solid #bbc7cd;padding-top:22px}
+#post-2865 .slcopy p{max-width:86ch;margin:0 0 15px}
+#post-2865 .slcopy h2{margin:24px 0 12px}
+#post-2865 .slcopy h2:first-child{margin-top:0}
+#post-2865 .slcopy h3{margin:20px 0 8px}
+@media(max-width:620px){body.page-id-2865 #primary{margin:0 0 24px}#post-2865 .sllead{font-size:16px;margin-bottom:16px}#post-2865 .slref{display:grid;gap:12px}}
+}@media screen{
+body.page-id-2865 #content{background:#f5f7f9}
+body.page-id-2865 #primary{margin:0 auto 48px;max-width:1140px;min-width:0;width:100%}
+#post-2865{position:relative;background:transparent;padding:76px 0 0!important}
+#post-2865 .entry-title{font-size:clamp(31px,3.25vw,46px);line-height:1.14;letter-spacing:-.04em}
+#post-2865 .slback{position:absolute;top:30px;left:0;color:#385a6f;font:600 15px/1.4 Arial;text-decoration:none}
+#post-2865 .slback:hover{color:#a52d38;text-decoration:underline}
+#post-2865 .sllead{margin:0 0 28px;max-width:87ch;font-size:17px;line-height:1.55}
+#post-2865 .s7 .panels{border:0;padding:0;gap:22px}
+#post-2865 .s7 .panels :is(article,aside),#post-2865 .solisn-tool .smt-dashboard>*,#post-2865 .solisn-tool .smt-plan-input-panel{margin:0;background:#fff;border:1px solid #dce3e8;border-radius:14px;box-shadow:0 1px 3px #08192305;padding:clamp(20px,2vw,30px);min-width:0;color:#172b39}
+#post-2865 .s7 .panels h2,#post-2865 .solisn-tool .smt-dashboard h2,#post-2865 .solisn-tool .smt-plan-input-panel h3{font-size:clamp(19px,1.55vw,22px);padding:0 0 17px;border-bottom:1px solid #dce3e8;margin:0 0 19px;line-height:1.25}
+#post-2865 :is(.s7 .panels h2,.smt-ins-details h2,.smt-dashboard>form>h2,.smt-results>h2,.smt-plan-input-panel>h3)::before{content:"";display:inline-block;width:4px;height:.85em;background:#b8373e;border-radius:2px;margin-right:10px;vertical-align:-.025em}
+#post-2865 .s7 :is(input,select),#post-2865 .solisn-tool :is(input[type="number"],input[type="text"],input[type="date"],select){min-height:45px;border-radius:7px;font-size:16px;font-variant-numeric:tabular-nums}
+#post-2865 .s7 :is(input,select):valid{border:1px solid #b5c1c9}
+#post-2865 .s7 form{row-gap:17px}
+#post-2865 .s7 .hero7{margin:0 0 20px}
+#post-2865 .s7 :is(.pdf,.save,.reset){border-radius:7px}
+#post-2865 .s7 .s7note{margin:17px 0 4px}
+#post-2865 .slcopy{margin:28px 0 0;padding:clamp(18px,2vw,30px);border-radius:14px;border:1px solid #dce3e8;background:white}
+#post-2865 .slcopy>h2:first-child{margin:0 0 18px}
+#post-2865 .slcopy p:last-child{margin-bottom:0}
+@media(max-width:990px){#post-2865 .s7 .panels{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:650px){#post-2865{padding-top:60px!important}#post-2865 .slback{top:20px;font-size:14px}#post-2865 .sllead{font-size:16px;margin-bottom:18px}#post-2865 .s7 .panels :is(article,aside),#post-2865 .solisn-tool .smt-dashboard>*,#post-2865 .solisn-tool .smt-plan-input-panel{padding:18px 14px}#post-2865 .s7 .panels{gap:16px}#post-2865 .s7 .roi7 input{font-size:15px;padding:5px 2px}#post-2865 .s7 :is(td,th){overflow-wrap:anywhere}#post-2865 .s7 .hero7{flex-wrap:wrap}}
+}@media print{.slback{display:none!important}}
+@media screen{
+#post-2865 .solisn-tool{margin:0 0 30px!important;padding:0!important;max-width:none;width:100%;border:0;box-shadow:none;background:transparent!important;color:#142836;font-family:Arial,sans-serif}
+#post-2865 .solisn-tool>.smt-kicker,#post-2865 .solisn-tool>.smt-planner-hero,#post-2865 .solisn-tool>.smt-workflow-nav{display:none}
+#post-2865 .solisn-tool>.smt-toolbar{background:white;border:1px solid #dce3e8;border-radius:12px;padding:15px 22px;gap:14px;margin:0 0 20px;align-items:center}
+#post-2865 .smt-toolbar strong{margin-right:auto}
+#post-2865 .solisn-tool button:not(.smt-help-trigger):not(.smt-planner-steps button){text-transform:none;letter-spacing:0;font:600 14px/1.32 Arial,sans-serif;border-radius:7px;min-height:40px;padding:10px 15px}
+#post-2865 .solisn-tool .smt-toolbar button:last-child,#post-2865 .smt-results>button{background:#fff;border:1px solid #aab9c2;color:#1b394e}
+#post-2865 .solisn-tool .smt-toolbar button:last-child:hover,#post-2865 .smt-results>button:hover{background:#e9eef2}
+#post-2865 .solisn-tool :is(.smt-dashboard,.smt-plan-input-grid){gap:22px;align-items:start}
+#post-2865 .smt-dashboard .smt-ins-details{background:transparent;border:0;padding:0;box-shadow:none;margin:0 0 18px}
+#post-2865 .smt-results{font-variant-numeric:tabular-nums}
+#post-2865 .smt-results output{line-height:1.48}
+#post-2865 .solisn-tool .smt-field-heading{font-size:14px;color:#203544}
+#post-2865 .solisn-tool :is(input[type="number"],input[type="text"],input[type="date"],select){background:white;border:1px solid #b5c1c9;color:#142a39}
+#post-2865 .solisn-tool>h2{padding-top:26px;border-top:1px solid #d3dce2;margin:30px 0 14px}
+#post-2865 .solisn-tool>p{font-size:16px;max-width:89ch;margin:10px 0;color:#435869}
+#post-2865 .solisn-tool .smt-workflow-next p{font-size:14px}
+#post-2865 .smt-plan-input-panel h3{display:block}
+#post-2865 .sllead a{color:#18587c;font-size:15px;text-decoration:underline;text-underline-offset:3px;white-space:normal}
+@media(max-width:900px){#post-2865 .solisn-tool .smt-dashboard{grid-template-columns:minmax(0,1fr)}#post-2865 .solisn-tool .smt-toolbar{padding:14px;gap:10px;flex-wrap:wrap}#post-2865 .solisn-tool .smt-toolbar strong{width:100%}#post-2865 .solisn-tool .smt-toolbar button{width:auto;white-space:normal}#post-2865 .smt-toolbar .smt-help-field{flex-basis:100%;min-width:0}#post-2865 .smt-results{position:static}}
+}</style>
+<a href="/smt-tools/#smt-tool-library" class="slback">← Tool library</a><p class="sllead">Enter a production target and panel dimensions, choose equipment and export a preliminary SMT line plan. <a href="#pcb-limits">Check PCB limits for YSM10, YRM10 and VL-201</a> before choosing models.</p>
+<!-- /wp:html -->
+
+<p>[solisn_planner]</p>
+
+<!-- wp:html -->
+<section class="lp-notes" id="pcb-limits">
+<h2>PCB limits and machine dimensions</h2>
+<p>Manually selected machines outside the PCB range may still count toward nominal CPH. Resolve warnings before relying on the totals.</p>
+<div class="lp-model"><h3>Yamaha YSM10</h3><p>The 1,254 × 1,440 mm shown on the card is the machine footprint. Yamaha specifies a PCB range of <strong>50 × 50 to 510 × 460 mm</strong>, with optional length up to 950 mm. The 46,000 CPH rating assumes a 10-nozzle HM head under optimum conditions.</p><a href="https://global.yamaha-motor.com/business/smt/mounter/ysm10/spec/">Yamaha YSM10 specifications</a></div>
+<div class="lp-model"><h3>Yamaha YRM10</h3><p>The card labels 1,254 × 1,440 mm as PCB dimensions. Those are machine dimensions. The standard PCB range is <strong>50 × 50 to 510 × 460 mm</strong>, with optional length up to 950 mm. Confirm installed options before selecting the machine.</p><a href="https://global.yamaha-motor.com/business/smt/mounter/yrm10/spec/">Yamaha YRM10 specifications</a></div>
+<div class="lp-model"><h3>VL-201</h3><p>The card shows 1,370 × 770 mm as PCB dimensions. The product page lists 1,370 × 770 × 1,250 mm as overall dimensions, but the table names TOP-AL250A. <strong>PCB range unconfirmed.</strong> Verify the model and board limits before selection.</p><a href="https://smtmachinepro.com/product/vl-201-automatic-pcb-loader/">VL-201 product page</a></div>
+</section>
+<div class="lp-guide">
+<div><h2>How to configure an SMT production line</h2><p>Start with the number of finished good boards required, working days, panel dimensions, and component placements per individual PCB. Select single-sided or double-sided assembly, then enter the scheduled hours, changeover time, operating efficiency and per-pass yield. The planner generates a preliminary equipment sequence. Choose actual catalog models, adjust quantities and review the known machine-body layout before exporting an A4 configuration report.</p></div>
+<div class="lp-example"><h2>Worked example: planning a 50,000-board monthly target</h2><p>For 50,000 good boards over 22 working days, the daily target rounds up to <strong>2,273</strong>. With one board per panel, 250 placements per board, eight scheduled hours, 30 minutes of changeover, 75% operating efficiency and 99% yield for one pass, the minimum nominal placement requirement is <strong>102,043 CPH</strong>. Two reference machines rated at 52,000 CPH each provide <strong>104,000 nominal CPH</strong>, assuming compatible workload allocation. Actual throughput also depends on printing, inspection, reflow and material handling.</p></div>
+<div><h2>What the equipment layout can and cannot show</h2><p>The planner uses published Solisn product details for selected models. PCB range checks refer to listed dimensions, and nominal placement speeds depend on the machine configuration. When all selected machine dimensions are known, the drawing is proportional to their bodies; otherwise it is schematic. A complete installation plan must also account for transfer equipment, service access, feeder carts, utilities and any board-flipping process. Unknown dimensions remain unconfirmed.</p></div>
+<div><h2>Continue your engineering and procurement review</h2><p>Use the <a href="/smt-tools/capacity-calculator/">SMT capacity calculator</a> for detailed throughput and bottleneck analysis, and the <a href="/smt-tools/used-smt-inspection-checklist/">used SMT equipment inspection checklist</a> to review an individual pre-owned machine. CSV and browser-generated PDF reports are free without registration. <a href="/smt-tools/">All SMT tools</a> · <a href="https://github.com/wenyiyi/solisn-smt-tools">Source code</a></p></div>
+<p><a href="/smt-tools/machine-comparison/">Compare machine specifications</a> before you decide. For a final equipment selection and installation plan, <a href="/smtline/">explore Solisn SMT production line solutions</a>.</p>
+</div>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<script id="solisn-planner-inquiry">
+(function () {
+  const planner = document.querySelector('main .solisn-line-planner');
+  if (!planner) return;
+  window.addEventListener('click', function (event) {
+    const button = event.target.closest?.('a[data-plan-inquiry]');
+    if (!button || !planner.contains(button) || event.defaultPrevented ||
+        event.button !== 0 || event.ctrlKey || event.shiftKey || event.metaKey || event.altKey) return;
+    const brief = planner.querySelector('[data-plan-brief]')?.value.trim();
+    if (!brief || !button.getClientRects().length || planner.querySelector('[data-plan-copy]')?.disabled) return;
+
+    // The shared click handler opens the existing inquiry dialog synchronously.
+    setTimeout(function () {
+      const dialog = document.querySelector('dialog.sqi-dialog[open]');
+      const field = dialog?.querySelector('textarea');
+      const need = dialog?.querySelector('select');
+      if (!field || !need) return;
+      const category = 'SMT Production Line';
+      const prefix = brief + '\n\n';
+      const combined = prefix + field.value;
+      const duplicate = field.value.includes('SMT line configuration request');
+      const tooLong = (field.maxLength >= 0 && combined.length > field.maxLength) ||
+        new TextEncoder().encode(combined.replace(/\n/g, '\r\n')).length > 4000;
+      if (duplicate || tooLong) {
+        const notice = document.createElement('p');
+        notice.setAttribute('role', 'status');
+        notice.textContent = duplicate
+          ? 'Your message already contains a plan. Check the details before sending.'
+          : 'The plan and your message are too long to combine. Please add the key requirements manually.';
+        field.before(notice);
+        dialog.addEventListener('close', () => notice.remove(), {once: true});
+        return;
+      }
+      const autoCategory = !need.value;
+      if (autoCategory) {
+        need.value = category;
+        need.dispatchEvent(new Event('change', {bubbles: true}));
+      }
+      field.value = combined;
+      field.dispatchEvent(new Event('input', {bubbles: true}));
+      dialog.addEventListener('close', function () {
+        if (field.value.startsWith(prefix)) field.value = field.value.slice(prefix.length);
+        if (autoCategory && need.value === category) need.value = '';
+      }, {once: true});
+    }, 0);
+  }, true);
+})();
+</script>
+<!-- /wp:html -->

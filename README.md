@@ -1,67 +1,63 @@
 # Solisn SMT Tools
 
-Free, open-source SMT engineering and equipment procurement tools by [Solisn](https://smtmachinepro.com/), a supplier of new and used SMT equipment and turnkey SMT & DIP production lines.
+[Open the tool directory](https://smtmachinepro.com/smt-tools/) · [Release notes](CHANGELOG.md) · [Report an issue](https://github.com/wenyiyi/solisn-smt-tools/issues)
 
-**[Open the live SMT tools](https://smtmachinepro.com/smt-tools/)** — no registration or email required.
+Seven free browser tools for PCB assembly, production planning and equipment purchasing. No registration is required. **Version 3.0.0** includes the WordPress plugin, the page content, companion styles and the public page configuration used by [Solisn](https://smtmachinepro.com/).
 
-## Connected engineering workflow
+## Choose a workflow
 
-| Step | Tool | What it does |
-| --- | --- | --- |
-| 01 | [SMT Capacity Calculator](https://smtmachinepro.com/smt-tools/capacity-calculator/) | Quick, advanced and target capacity calculations, bottlenecks and A/B placement capacity comparison |
-| 02 | [SMT Line Configuration Planner](https://smtmachinepro.com/smt-tools/smt-line-configuration-planner/) | Production requirements, catalog equipment selection, panel-size checks, nominal placement capacity, machine-body layout |
-| 03 | [Used SMT Equipment Inspection Checklist](https://smtmachinepro.com/smt-tools/used-smt-inspection-checklist/) | Equipment-specific checks, critical risks, evidence notes and inspection status |
+- **Plan a new line** — Estimate capacity → configure equipment → compare models → check the investment.
+- **Find a bottleneck** — Measure placement speed → check reflow throughput → compare station capacities.
+- **Buy used equipment** — Compare models → calculate ROI → document inspection evidence.
 
-Each tool can be used independently. Optional same-tab handoffs transfer only relevant requirements or model names after user confirmation. Existing inspection drafts are protected.
+The directory changes the order and instructions for each task. Its search narrows the selected task. The tools work independently. Only the original capacity, planner and inspection tools support confirmed same-tab handoffs. A selected route does not automatically copy data between all seven tools.
 
-Export CSV or open a branded A4 report (with a fixed SOLISN wordmark) and use your browser's Print / Save as PDF option. Line reports include the current selected equipment and layout where available. No account is required.
+| Tool | Inputs and results |
+| --- | --- |
+| [SMT Capacity Calculator](https://smtmachinepro.com/smt-tools/capacity-calculator/) | Estimate hourly and daily output, compare placement scenarios or work back from demand. |
+| [SMT Line Configuration Planner](https://smtmachinepro.com/smt-tools/smt-line-configuration-planner/) | Plan equipment quantities, review panel limits and export a preliminary layout. |
+| [SMT Machine Comparison](https://smtmachinepro.com/smt-tools/machine-comparison/) | Compare two or three compatible entries from a snapshot of 24 catalog models. Open the linked listings to confirm options. |
+| [Pick and Place Speed Calculator](https://smtmachinepro.com/smt-tools/placement-speed-calculator/) | Use a timed run to distinguish effective CPH from running CPH. |
+| [Reflow Oven Throughput Calculator](https://smtmachinepro.com/smt-tools/reflow-oven-calculator/) | Compare conveyor throughput with incoming panels and check heated travel time. |
+| [SMT Equipment ROI Calculator](https://smtmachinepro.com/smt-tools/equipment-roi-calculator/) | Compare new and used equipment using payback, total ROI, NPV, IRR and annual cash flows in USD. |
+| [Used SMT Equipment Inspection Checklist](https://smtmachinepro.com/smt-tools/used-smt-inspection-checklist/) | Record evidence and unresolved checks for seven equipment types. |
 
-## Engineering methodology
+All tools offer CSV and browser printing. The original three tools also include branded A4 reports. Actual print pagination depends on browser settings.
 
-- **Capacity:** parallel placement machines share an assigned workload; sequential stages can have different workloads. The lowest nominal station rate limits modeled throughput. Advanced and target modes account for operating efficiency, planned changeover and per-pass yield. Two identical passes assume a shared line.
-- **Line configuration:** the daily good-board target is rounded up. Nominal placement demand accounts for the front and back component counts; station throughput includes panel passes. Published machine-body dimensions and listed PCB limits are preliminary checks, not installation or compatibility certification. Unknown dimensions remain unknown.
-- **Inspection:** critical checks must pass and failed or unresolved checks must be addressed. Record evidence for the exact physical unit; qualified technicians must conduct powered and safety tests under OEM procedures.
+## How to interpret results
 
-Estimates are not guarantees of output, availability, machine condition or acceptance. Product-specific details are linked to the public catalog. See each live tool's assumptions and limitations.
+- **Capacity and layout.** Parallel machines share work at a station. A sequential line is limited by its slowest stage. Advanced and target estimates include planned changeover, operating efficiency and per-pass yield. Two passes share a line. The planner rounds daily demand up and considers both sides. Check PCB limits against the exact configuration. Machine-body dimensions exclude access space, utilities and other installation constraints.
+- **Placement and reflow.** Divide total placements by elapsed hours for effective CPH. Exclude stops for running CPH. Do not count downtime twice. At 750 mm/min with 250 mm panel pitch, one uninterrupted lane passes 180 panels/hour. Thermal profiling on a representative board is still necessary.
+- **Investment.** Use incremental margin, not gross sales. Simple payback excludes resale. ROI and NPV include terminal resale. Calculations assume constant annual savings, year-end cash flows and no tax or financing effects. No IRR or no payback within the horizon is possible.
+- **Procurement.** Confirm linked model specifications and installed options with the supplier. Critical inspection items must pass. A checklist does not certify machine acceptance or safety. Have qualified technicians perform powered tests under OEM procedures.
 
 ## Source and deployment
 
-The deployed WordPress plugin is in [wordpress/solisn-smt-tools/](wordpress/solisn-smt-tools/). Current version: **2.5.7**.
+[wordpress/pages.json](wordpress/pages.json) maps all eight public URLs to their source, production page IDs, excerpts and explicit Rank Math fields. Empty metadata objects use site defaults. The four new tools are embedded in the WordPress pages. Installing the plugin alone does not create those pages.
 
-```text
-wordpress/solisn-smt-tools/
-  solisn-smt-tools.php    WordPress shortcodes and assets
-  capacity.html          Capacity calculator
-  planner.html           Line configuration interface
-  inspection.html        Used equipment inspection
-  hub.html               Tool library
-  tools.js               Capacity and inspection logic
-  planner.js             Line planning logic
-  line-builder.js        Catalog selection and layout
-  line-catalog.php       Curated public product specifications
-  placement-models.js    Reference placement speeds
-  tool-handoff.js        Session-scoped parameter handoff
-  professional-report.js Branded browser-print A4 reports
-  feedback.js            Optional feedback
-  tools.css              Shared styling
+1. Stage and back up the destination. Install [solisn-smt-tools](wordpress/solisn-smt-tools/) under `wp-content/plugins/` and activate it. The planner uses published WooCommerce IDs in `line-catalog.php`. Map them to your catalog before deploying elsewhere.
+2. Create the directory and seven child pages at the manifest paths. Import only the tool content from the referenced files in the WordPress code editor with an account permitted to save scripts. Preserve any existing site-specific forms and footer blocks. The directory source is [hub.html](wordpress/solisn-smt-tools/hub.html). Use its HTML block or the plugin's `[solisn_hub]` shortcode once. The three older pages embed `[solisn_capacity]`, `[solisn_planner]` and `[solisn_inspection]`.
+3. Adapt the page IDs in CSS and the plugin enqueue list, URLs, media and contact links to the destination. The [original banner PNG](wordpress/assets/solisn-smt-tools-placement-nozzle.png) is an AI-generated illustration. The live block uses its optimized 1600 × 640 WebP derivative. Keep the layout and catalog images separate from technical evidence.
+4. [solisn-tool-schema](wordpress/solisn-tool-schema/) integrates the original three apps with Rank Math. The four new pages include WebApplication JSON-LD directly. The directory includes a CollectionPage with seven ItemList entries. Avoid adding duplicate markup. [solisn-floating-contact](wordpress/solisn-floating-contact/) is optional, uses the Solisn contact details and integrates with the site's own inquiry UI. On narrow screens the buttons move out of the way of tool inputs.
+5. Check the published page source after caching. Confirm one H1, self-referencing canonical URLs, all task routes, numeric inputs, saved drafts, CSV, print previews, and mobile forms. Some editors filter inline scripts and styles.
+
+The repository contains public tool code and settings. It excludes customer records, live form definitions, private feedback, credentials and unrelated WordPress configuration. Analytics, the theme and the site's inquiry backend are external integrations. The root static demo (`index.html`, `app.mjs`, `core.mjs`) predates the WordPress version.
+
+## Tests
+
+Run from the repository root with Node.js 22 and PHP 8. No npm packages are required.
+
+```sh
+node test.mjs
+node --test tests/*.test.mjs
+for file in wordpress/*/*.js; do node --check "$file" || exit 1; done
+for file in wordpress/*/*.php; do php -l "$file" || exit 1; done
 ```
 
-The root static demo (`index.html`, `app.mjs`, `core.mjs`) is an earlier implementation, not the complete current WordPress plugin.
+The first command runs the original demo assertions. The tests under [tests/](tests/) execute shipped calculations and page scripts, including the directory routes, catalog, input validation and CSV generation. The lightweight form stubs do not test browser rendering, print pagination, WooCommerce availability or delivery of real inquiries.
 
-Install the plugin directory under `wp-content/plugins/` and activate it. The catalog-backed planner uses published WooCommerce product IDs from the Solisn site; adapt the catalog deliberately for another site. The shortcodes are `[solisn_hub]`, `[solisn_capacity]`, `[solisn_planner]` and `[solisn_inspection]`.
+## Privacy, feedback and license
 
-## Development checks
+Calculations run in the browser. Some drafts and handoffs use browser storage. Feedback and inquiries are sent only when submitted. See the [live privacy policy](https://smtmachinepro.com/privacy-policy/).
 
-Run JavaScript syntax checks and PHP lint against changed plugin files. The root demo's existing `node test.mjs` tests do not cover the current WordPress UI. Test the live plugin separately, including cross-tool imports, CSV/print output, mobile layouts and consent-controlled analytics.
-
-## Privacy
-
-Calculation and report generation run in the browser. Drafts and temporary handoffs use browser storage. Optional feedback and inquiries are shared only when submitted or sent; consent-controlled analytics records tool interactions, not report contents. Review the [privacy policy](https://smtmachinepro.com/privacy-policy/) for the live website.
-
-## License and contact
-
-[MIT](LICENSE). Website: https://smtmachinepro.com/ · Email: sales@smtmachinepro.com
-
-## Feedback and issues
-
-For bug reports, calculation discrepancies, or suggestions, open a [GitHub issue](https://github.com/wenyiyi/solisn-smt-tools/issues). Please include the tool, steps and sample inputs, expected and actual results, and browser. Issues are public; omit confidential production data.
+For bugs, open a [GitHub issue](https://github.com/wenyiyi/solisn-smt-tools/issues) with the tool, browser, sample inputs, steps and expected versus actual results. Omit confidential production data. [MIT license](LICENSE) · [Solisn](https://smtmachinepro.com/) · sales@smtmachinepro.com

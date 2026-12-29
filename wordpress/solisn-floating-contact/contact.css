@@ -1,0 +1,81 @@
+.solisn-floating-stack {
+  --solisn-stack-size: 60px;
+  --solisn-stack-gap: 12px;
+  --solisn-stack-base: 18px;
+  position: fixed;
+  right: max(18px, env(safe-area-inset-right));
+  bottom: max(calc(var(--solisn-stack-base) + env(safe-area-inset-bottom)), var(--solisn-stack-lift, 0px));
+  z-index: 9998;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--solisn-stack-gap);
+}
+.solisn-floating-stack > :is(a.solisn-si-trigger, a.solisn-floating-email) {
+  box-sizing: border-box;
+  position: relative;
+  inset: auto;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: var(--solisn-stack-size);
+  height: var(--solisn-stack-size);
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #dc484b;
+  color: #fff;
+  box-shadow: 0 6px 22px #01162730;
+  text-decoration: none;
+  transform: none;
+}
+.solisn-floating-stack > a.solisn-si-trigger::before { border-color: #dc484b; }
+.solisn-floating-stack > a > svg { width: 45%; height: 45%; }
+.solisn-floating-stack .solisn-floating-email span,
+.solisn-floating-stack .solisn-wa-tooltip { display: none; }
+.solisn-floating-stack > a:focus-visible { outline: 2px solid var(--ast-global-color-2, #011627); outline-offset: 3px; }
+@media (max-width: 767px) {
+  .solisn-floating-stack { --solisn-stack-size: 52px; --solisn-stack-gap: 10px; }
+}
+@media (hover: hover) and (pointer: fine) {
+  .solisn-floating-stack .solisn-floating-email:is(:hover, :focus-visible) span,
+  .solisn-floating-stack .solisn-si-trigger:is(:hover, :focus-visible) .solisn-wa-tooltip {
+    display: block;
+    position: absolute;
+    right: calc(100% + 10px);
+    padding: 4px 10px;
+    border-radius: 5px;
+    background: var(--ast-global-color-2, #011627);
+    color: #fff;
+    white-space: nowrap;
+    font-size: 13px;
+  }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .solisn-floating-stack > a { transition: box-shadow .18s ease; }
+  .solisn-floating-stack > a:hover { box-shadow: 0 8px 24px #01162755; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .solisn-floating-stack > a.solisn-si-trigger svg { animation: solisn-contact-ring 6s 2; }
+}
+@keyframes solisn-contact-ring {
+  0%, 83%, 100% { transform: rotate(0); }
+  86% { transform: rotate(-9deg); }
+  90% { transform: rotate(8deg); }
+  94% { transform: rotate(-4deg); }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .solisn-floating-stack .solisn-si-trigger:is(:hover, :focus-visible) .solisn-wa-tooltip {
+    animation: solisn-wa-tooltip-in .15s ease-out both;
+  }
+}
+@keyframes solisn-wa-tooltip-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@media (max-width: 767px) { body:is(.page-id-2748,.page-id-2749,.page-id-2750,.page-id-2865,.page-id-3266,.page-id-3267,.page-id-3270,.page-id-3271) .solisn-floating-stack { position: static; flex-direction: row; justify-content: center; padding: 16px 0; } }

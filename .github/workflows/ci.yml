@@ -17,3 +17,9 @@ jobs:
           node --check test.mjs
       - name: Run core assertions
         run: node test.mjs
+      - name: Check WordPress PHP and JavaScript
+        run: |
+          for file in wordpress/*/*.php; do php -l "$file"; done
+          for file in wordpress/*/*.js; do node --check "$file"; done
+      - name: Test shipped WordPress tools and directory
+        run: node --test tests/*.test.mjs

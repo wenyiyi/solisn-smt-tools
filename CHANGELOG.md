@@ -1,6 +1,25 @@
 # Changelog
 
-## 2.5.7 — current WordPress plugin
+## 3.0.0 — 2026-12-29
+
+### Added
+
+- Machine comparison with 24 catalog entries, equipment ROI, reflow throughput and actual placement speed. The suite now has seven tools.
+- Task-specific steps for line planning, bottleneck analysis and used equipment purchasing. Search works inside each route.
+- Page source manifest, public SEO fields, directory ItemList, four embedded WebApplication definitions and the original placement illustration.
+- Production-script tests for calculations, validation, exports, task ordering, catalog links, structured data and inspection readiness.
+
+### Changed
+
+- Replaced the old three-tool directory template with the current Solisn directory. Refreshed all seven worksheets, aligned new/used values, and added worked examples and cross-links.
+- Moved the mobile contact buttons below the tools to keep inputs visible. Included the companion contact plugin and its deployment notes.
+- Kept existing public URLs, the three original tool shortcodes, the directory shortcode and the earlier demo tests.
+
+### Upgrade
+
+Update the plugin and the page sources together. Follow [Source and deployment](README.md#source-and-deployment). Existing WordPress pages are not overwritten by plugin activation. Preserve private forms and remap site-specific IDs on other installations.
+
+## 2.5.7
 
 - Connected three independent SMT engineering tools with optional, confirmed parameter transfers.
 - Added catalog-backed line selection, PCB dimension checks and preliminary machine-body layout.
