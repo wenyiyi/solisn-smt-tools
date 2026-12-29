@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.0.2 — 2026-12-30
+
+Synced the following sources from the [live tools](https://smtmachinepro.com/smt-tools/) after regression tests passed.
+
+- wordpress/solisn-smt-tools/hub.html
+
 ## 3.0.1 — 2026-12-29
 
 Synced the following sources from the [live tools](https://smtmachinepro.com/smt-tools/) after regression tests passed.
