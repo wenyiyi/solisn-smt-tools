@@ -1,5 +1,14 @@
 # Changelog
 
+## 3.0.3 — 2027-01-01
+
+Synced the following sources from the [live tools](https://smtmachinepro.com/smt-tools/) after regression tests passed.
+
+- wordpress/pages/smt-line-configuration-planner.html
+- wordpress/solisn-smt-tools/line-builder.js
+- wordpress/solisn-smt-tools/line-catalog.php
+- wordpress/solisn-smt-tools/solisn-smt-tools.php
+
 ## 3.0.2 — 2026-12-30
 
 Synced the following sources from the [live tools](https://smtmachinepro.com/smt-tools/) after regression tests passed.

@@ -1,7 +1,11 @@
 (()=>{
 'use strict';
 const catalog=window.solisnLineCatalog||[];
+function needsLongBoard(m,length,width){
+ return (m.id===1574||m.id===1524)&&length>m.maxL&&length<=950&&width>=m.minW&&width<=m.maxW;
+}
 function boardFit(m,length,width){
+ if(needsLongBoard(m,length,width))return 'unknown';
  if((m.minL&&length<m.minL)||(m.minW&&width<m.minW)||(m.maxL&&length>m.maxL)||(m.maxW&&width>m.maxW))return 'outside';
  return [m.minL,m.minW,m.maxL,m.maxW].every(x=>Number.isFinite(x)&&x>0)?'within':'unknown';
 }
@@ -24,7 +28,11 @@ function mount(root,v,r,onChange,track){
  const fmt=n=>n.toLocaleString('en-US',{maximumFractionDigits:2});
  const stages=r.stations.map(s=>({stage:s[0],qty:s[0]==='Pick & place'?Math.min(50,s[1]):1}));
  const pi=stages.findIndex(s=>s.stage==='Pick & place');stages.splice(pi+1,0,{stage:'Pick & place',qty:0,optional:true,label:'Additional placement model'});stages.splice(pi+2,0,{stage:'Inline conveyor',qty:0,optional:true,label:'Inline conveyor after placement'});
- const fitLabel=m=>({within:'Within listed PCB dimensions',unknown:'Board range incomplete / unconfirmed',outside:'Outside listed PCB dimensions'}[boardFit(m,v.length,v.width)]);
+ const option=m=>needsLongBoard(m,v.length,v.width);
+ const range=m=>[m.minL,m.minW,m.maxL,m.maxW].every(n=>Number.isFinite(n)&&n>0)?(m.id===1574||m.id===1524?"Standard PCB range (L × W) ":"PCB (L × W) ")+m.minL+' × '+m.minW+' – '+m.maxL+' × '+m.maxW+" mm":'';
+ const fitLabel=m=>option(m)?"Check the long-board option":({within:'Within listed PCB dimensions',unknown:'Board range incomplete / unconfirmed',outside:'Outside listed PCB dimensions'}[boardFit(m,v.length,v.width)]);
+ const check=m=>[fitLabel(m),range(m)].filter(Boolean).join(' · ');
+ const bodySize=(l,w)=>l&&w?"Machine (L × W) "+fmt(l)+' × '+fmt(w)+" mm":"Machine dimensions unconfirmed";
  function read(){
   return rows.map(s=>{
    const model=catalog.find(m=>String(m.id)===s.select.value)||null,qty=Number(s.qty.value),manualL=Number(s.len.value),manualW=Number(s.wid.value);
@@ -54,12 +62,12 @@ function mount(root,v,r,onChange,track){
    const card=el('article');card.className='smt-builder-selected';
    if(s.model?.image){const img=el('img');img.src=s.model.image;img.alt=s.model.name;img.loading='lazy';card.append(img);}
    const details=el('div');details.append(el('strong',(i+1)+'. '+s.stage+' × '+s.qty));
-   if(s.model){const a=el('a',s.model.name);a.href=s.model.url;a.onclick=()=>track('smt_equipment_click');details.append(a,el('small',fitLabel(s.model)),el('small',s.model.note));const inspect=el('button','Inspect this model →');inspect.type='button';inspect.className='smt-plan-secondary smt-inspect-model';inspect.dataset.inspectModel=String(s.model.id);details.append(inspect);}else details.append(el('span','Model not selected'));
-   details.append(el('small',s.length&&s.width?fmt(s.length)+' × '+fmt(s.width)+' mm per unit'+(s.manual?' (user-entered)':' (published product page)'):'Dimensions pending'));card.append(details);list.append(card);
+   if(s.model){const a=el('a',s.model.name);a.href=s.model.url;a.onclick=()=>track('smt_equipment_click');details.append(a,el('small',check(s.model)),el('small',s.model.note));const inspect=el('button','Inspect this model →');inspect.type='button';inspect.className='smt-plan-secondary smt-inspect-model';inspect.dataset.inspectModel=String(s.model.id);details.append(inspect);}else details.append(el('span','Model not selected'));
+   details.append(el('small',bodySize(s.length,s.width)+(s.manual?" (user-entered)":s.length&&s.width?" (per machine)":'')));card.append(details);list.append(card);
   });
   if(active.length)layout.append(svg);
-  const report=[['Selected line equipment','Quantity','Length mm/unit','Width mm/unit','Dimension source','PCB range check','Nominal CPH/unit'],...active.map(s=>[s.model?.name||s.stage+' (unselected)',s.qty,s.length||'Unknown',s.width||'Unknown',s.manual?'User-entered':s.length&&s.width?'Published product page':'Unknown',s.model?boardFit(s.model,v.length,v.width):'Unselected',s.model?.cph||'Unknown']),['Layout assessment',summary.textContent]];
-  const brief='\nSelected equipment:\n'+active.map(s=>s.stage+': '+(s.model?.name||'to be selected')+' × '+s.qty+(s.length&&s.width?' ('+s.length+' × '+s.width+' mm'+(s.manual?', user-entered':'')+')':' (dimensions pending)')).join('\n')+'\n'+summary.textContent;
+  const report=[['Selected line equipment','Quantity','Machine length (mm/unit)','Machine width (mm/unit)','Dimension source','PCB range check','Nominal CPH/unit'],...active.map(s=>[s.model?.name||s.stage+' (unselected)',s.qty,s.length||'Unknown',s.width||'Unknown',s.manual?'User-entered':s.length&&s.width?'Published product page':'Unknown',s.model?check(s.model):'Unselected',s.model?.cph||'Unknown']),['Layout assessment',summary.textContent]];
+  const brief='\nSelected equipment:\n'+active.map(s=>s.stage+': '+(s.model?.name||'to be selected')+' × '+s.qty+(s.model?' · '+(s.length&&s.width?"machine "+s.length+' × '+s.width+" mm"+(s.manual?" (user-entered)":''):"machine size pending")+' · '+(option(s.model)?"check long-board option":{within:"PCB in range",outside:"PCB out of range",unknown:"check PCB range"}[boardFit(s.model,v.length,v.width)]):'')).join('\n')+'\n'+summary.textContent;
   onChange(report,brief,res);
  }
  function activate(i,focus=false){rows.forEach((s,index)=>{s.row.hidden=index!==i;s.tab.setAttribute('aria-pressed',String(index===i));});if(focus)rows[i].tab.focus();}for(const stage of stages){
@@ -72,12 +80,12 @@ function mount(root,v,r,onChange,track){
   const len=dimField('Confirmed length (mm)'),wid=dimField('Confirmed width (mm)');dims.append(el('small','Enter only confirmed dimensions for the selected machine; leave 0 if unknown.'));
   const note=el('small','Select a model to view its published details.');note.className='smt-builder-note';
   const cards=el('div');cards.className='smt-equipment-gallery';const choices=[];const defer=el('button',stage.optional?'Skip this station':'Decide later');defer.type='button';defer.className='smt-plan-secondary';defer.onclick=()=>{select.value='';if(stage.optional)qty.value='0';select.onchange();};
-  for(const m of options){const card=el('button');card.type='button';card.className='smt-equipment-card';card.setAttribute('aria-pressed','false');const fit=boardFit(m,v.length,v.width);card.dataset.fit=fit;if(m.image){const img=el('img');img.src=m.image;img.alt='';img.loading='lazy';card.append(img);}else{const ph=el('span','Image unavailable');ph.className='smt-card-placeholder';card.append(ph);}const body=el('span');body.className='smt-equipment-card-body';const flag=el('small',fit==='within'?'PCB size match':fit==='outside'?'Outside PCB range':'PCB range to confirm');flag.className='smt-equipment-fit';body.append(el('strong',m.name),flag,el('small',m.cph?fmt(m.cph)+' nominal CPH':m.length&&m.width?fmt(m.length)+' × '+fmt(m.width)+' mm':'Specifications pending'));card.append(body);card.onclick=()=>{if(select.value!==String(m.id)){select.value=String(m.id);select.onchange();}};choices.push({card,m});cards.append(card);}
+  for(const m of options){const card=el('button');card.type='button';card.className='smt-equipment-card';card.setAttribute('aria-pressed','false');const fit=boardFit(m,v.length,v.width);card.dataset.fit=fit;if(m.image){const img=el('img');img.src=m.image;img.alt='';img.loading='lazy';card.append(img);}else{const ph=el('span','Image unavailable');ph.className='smt-card-placeholder';card.append(ph);}const body=el('span');body.className='smt-equipment-card-body';const flag=el('small',option(m)?"Check the long-board option":fit==='within'?'PCB size match':fit==='outside'?'Outside PCB range':'PCB range to confirm');flag.className='smt-equipment-fit';body.append(el('strong',m.name),flag);if(range(m))body.append(el('small',range(m)));body.append(el('small',m.cph?fmt(m.cph)+" nominal CPH":bodySize(m.length,m.width)));card.append(body);card.onclick=()=>{if(select.value!==String(m.id)){select.value=String(m.id);select.onchange();}};choices.push({card,m});cards.append(card);}
   if(!options.length)cards.append(el('p','No catalog model is currently available for this station. Leave it open for an engineering review.'));
   const navActions=el('div');navActions.className='smt-station-actions';const prev=el('button','← Previous station');prev.type='button';prev.className='smt-plan-secondary';prev.disabled=index===0;prev.onclick=()=>activate(Math.max(0,index-1),true);const next=el('button','Next station →');next.type='button';next.disabled=index===stages.length-1;next.onclick=()=>activate(Math.min(rows.length-1,index+1),true);navActions.append(prev,next);
   const quantity=el('div');quantity.className='smt-station-quantity';const minus=el('button','−');minus.type='button';minus.setAttribute('aria-label','Decrease quantity');const plus=el('button','+');plus.type='button';plus.setAttribute('aria-label','Increase quantity');minus.onclick=()=>{qty.value=String(Math.max(Number(qty.min),Number(qty.value||0)-1));update()};plus.onclick=()=>{qty.value=String(Math.min(50,Number(qty.value||0)+1));update()};quantity.append(minus,qtyLabel,plus,defer);
   row.append(heading,label,cards,quantity,note,dims,navActions);panels.append(row);
-  function refresh(){const m=catalog.find(x=>String(x.id)===select.value);dims.hidden=!(m&&!(m.length&&m.width));note.textContent=m?fitLabel(m)+' · '+(m.length&&m.width?m.length+' × '+m.width+' mm':'Dimensions not published')+(m.cph?' · '+fmt(m.cph)+' nominal CPH':''):'Select a model to view its published details.';for(const {card,m} of choices)card.setAttribute('aria-pressed',String(String(m.id)===select.value));}
+  function refresh(){const m=catalog.find(x=>String(x.id)===select.value);dims.hidden=!(m&&!(m.length&&m.width));note.textContent=m?check(m)+' · '+bodySize(m.length,m.width)+(m.cph?' · '+fmt(m.cph)+' nominal CPH':''):'Select a model to view its published details.';for(const {card,m} of choices)card.setAttribute('aria-pressed',String(String(m.id)===select.value));}
   select.onchange=()=>{len.value=wid.value='0';if(stage.optional&&select.value&&Number(qty.value)===0)qty.value='1';if(stage.optional&&!select.value)qty.value='0';refresh();update();track('smt_equipment_select')};
   qty.oninput=len.oninput=wid.oninput=update;
   rows.push({...stage,select,qty,len,wid,options,refresh,row,tab});
@@ -85,7 +93,7 @@ function mount(root,v,r,onChange,track){
  function suggest(trackEvent){
   for(const s of rows){
    if(s.optional){s.qty.value='0';s.select.value=''}else{
-    const options=s.options.filter(m=>boardFit(m,v.length,v.width)!=='outside'),preferred=s.stage==='Pick & place'&&v.brand!=='all'?options.filter(m=>m.name.startsWith(v.brand)):options;
+    const options=s.options.filter(m=>!option(m)&&boardFit(m,v.length,v.width)!=='outside'&&(m.stage!=="PCB loader"||boardFit(m,v.length,v.width)==='within')),preferred=s.stage==='Pick & place'&&v.brand!=='all'?options.filter(m=>m.name.startsWith(v.brand)):options;
     const fit=preferred.find(m=>boardFit(m,v.length,v.width)==='within'&&m.length&&m.width)||preferred.find(m=>m.length&&m.width)||preferred[0];
     s.select.value=fit?String(fit.id):'';s.qty.value=s.stage==='Pick & place'&&fit?.cph?String(Math.min(50,Math.ceil(r.cph/fit.cph))):'1';
    }

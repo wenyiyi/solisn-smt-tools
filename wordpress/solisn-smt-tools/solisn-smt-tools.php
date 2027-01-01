@@ -30,7 +30,7 @@ add_action('wp_enqueue_scripts', function(){
     $catalog[]=array('id'=>$id,'stage'=>$stage,'name'=>$product->get_name(),'url'=>$product->get_permalink(),'image'=>wp_get_attachment_image_url($product->get_image_id(),'medium')?:'','length'=>$length,'width'=>$width,'minL'=>$minL,'minW'=>$minW,'maxL'=>$maxL,'maxW'=>$maxW,'cph'=>$cph,'note'=>$note);
    }
   }
-  wp_enqueue_script('solisn-line-builder',plugins_url('line-builder.js',__FILE__),array(),'2.5.4',true);
+  wp_enqueue_script('solisn-line-builder',plugins_url('line-builder.js',__FILE__),array(),'2.5.5',true);
   wp_localize_script('solisn-line-builder','solisnLineCatalog',$catalog);
   wp_enqueue_script('solisn-line-planner',plugins_url('planner.js',__FILE__),array('solisn-placement-models','solisn-line-builder','solisn-tool-handoff','solisn-professional-report'),'2.5.6',true);
  }

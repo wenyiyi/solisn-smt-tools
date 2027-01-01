@@ -2,7 +2,7 @@
 
 [Open the tool directory](https://smtmachinepro.com/smt-tools/) · [Release notes](CHANGELOG.md) · [Report an issue](https://github.com/wenyiyi/solisn-smt-tools/issues)
 
-Seven free browser tools for PCB assembly, production planning and equipment purchasing. No registration is required. **Version 3.0.2** includes the WordPress plugin, the page content, companion styles and the public page configuration used by [Solisn](https://smtmachinepro.com/).
+Seven free browser tools for PCB assembly, production planning and equipment purchasing. No registration is required. **Version 3.0.3** includes the WordPress plugin, the page content, companion styles and the public page configuration used by [Solisn](https://smtmachinepro.com/).
 
 ## Choose a workflow
 
